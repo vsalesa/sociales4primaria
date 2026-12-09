@@ -34,7 +34,13 @@ function notebookLink(label, href){
   return link;
 }
 async function renderMediaLibrary(){
-  stage.innerHTML = '<h2>Biblioteca multimedia</h2><p id="notebook-status" role="status">Cargando recursos de NotebookLM…</p><p><a href="notebooklm/fuente.txt" download>Descargar fuente</a> · <a href="notebooklm/prompts.txt" download>Instrucciones</a></p><article id="notebook-resources"></article><article><details><summary>Mis enlaces</summary><div id="fields"></div><p class="muted">Tus enlaces se guardan en este navegador.</p></details></article>';
+  stage.innerHTML = `
+    <div class="library-intro">
+      <div><h2>Biblioteca multimedia</h2><p id="notebook-status" role="status">Cargando recursos de NotebookLM…</p></div>
+      <div class="library-links"><a href="notebooklm/fuente.txt" download>Fuente</a><a href="notebooklm/prompts.txt" download>Instrucciones</a></div>
+    </div>
+    <div id="notebook-resources"></div>
+    <section class="library-personal"><h3>Mis enlaces</h3><div id="fields"></div><p class="muted">Tus enlaces se guardan en este navegador.</p></section>`;
   const list = stage.querySelector('#notebook-resources');
   const status = stage.querySelector('#notebook-status');
   customMedia();
@@ -48,46 +54,63 @@ async function renderMediaLibrary(){
     });
     const {notebook, resources} = await mediaManifest;
     if (!list.isConnected) return;
-    const notebookHeading = document.createElement('h3');
-    notebookHeading.append(notebookLink(notebook.title, notebook.url));
-    list.append(notebookHeading);
-    for (const resource of resources){
-      const row = document.createElement('div');
-      row.className = 'media-row';
-      const type = document.createElement('strong');
-      type.textContent = resource.type;
-      if (resource.path){
-        row.append(type, notebookLink(resource.title, resource.path), notebookLink('Abrir en NotebookLM', resource.url));
-        const preview = document.createElement('details');
-        const summary = document.createElement('summary');
-        summary.textContent = 'Ver aquí';
-        preview.append(summary);
-        preview.addEventListener('toggle', () => {
-          if (!preview.open || preview.querySelector('img, iframe')) return;
-          const isPdf = resource.path.endsWith('.pdf');
-          const viewer = document.createElement(isPdf ? 'iframe' : 'img');
-          viewer.src = resource.path;
-          viewer.style.width = '100%';
-          if (isPdf){
-            viewer.title = resource.title;
-            viewer.style.height = '70vh';
-          } else {
-            viewer.alt = resource.title;
-          }
-          preview.append(viewer);
-        });
-        row.append(preview);
-      } else {
-        row.append(type, notebookLink(resource.title, resource.url));
+    const notebookLinkElement = notebookLink('Abrir el cuaderno en NotebookLM', notebook.url);
+    notebookLinkElement.className = 'library-notebook-link';
+    list.append(notebookLinkElement);
+    const groups = [
+      ['Escucha y mira', ['Podcast', 'Vídeo']],
+      ['Explora la Edad Antigua', ['Infografía', 'Presentación', 'Cómic', 'Mapa mental', 'Informe']],
+      ['Pon a prueba tus pistas', ['Tarjetas', 'Cuestionario']]
+    ];
+    for (const [label, types] of groups){
+      const section = document.createElement('section');
+      section.className = 'library-section';
+      const heading = document.createElement('h3');
+      heading.textContent = label;
+      const grid = document.createElement('div');
+      grid.className = 'library-grid';
+      for (const resource of resources.filter(item => types.includes(item.type))){
+        grid.append(resourceCard(resource));
       }
-      list.append(row);
+      section.append(heading, grid);
+      list.append(section);
     }
-    status.textContent = 'Los recursos con «Ver aquí» se pueden consultar en la biblioteca. Los demás se abren en NotebookLM.';
+    status.textContent = notebook.title;
   } catch {
     if (!list.isConnected) return;
     status.textContent = 'No se pudo cargar la biblioteca. Puedes abrir el cuaderno directamente.';
     list.append(notebookLink('Abrir el cuaderno de NotebookLM', 'https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2'));
   }
+}
+function resourceCard(resource){
+  const card = document.createElement('article');
+  card.className = 'library-card';
+  if (/\.(png|jpe?g|webp)$/i.test(resource.path || '')){
+    const imageLink = notebookLink('', resource.path);
+    imageLink.className = 'library-image';
+    const image = document.createElement('img');
+    image.src = resource.path;
+    image.alt = resource.title;
+    image.loading = 'lazy';
+    imageLink.append(image);
+    card.append(imageLink);
+  }
+  const type = document.createElement('span');
+  type.className = 'library-type';
+  type.textContent = resource.type;
+  const title = document.createElement('h4');
+  title.textContent = resource.title;
+  const actions = document.createElement('div');
+  actions.className = 'library-actions';
+  if (resource.path){
+    const extension = resource.path.split('.').pop().toUpperCase();
+    const download = notebookLink('Descargar ' + extension, resource.path);
+    download.download = '';
+    actions.append(notebookLink('Abrir archivo', resource.path), download);
+  }
+  actions.append(notebookLink('NotebookLM ↗', resource.url));
+  card.append(type, title, actions);
+  return card;
 }
 function customMedia(){
   const fields = stage.querySelector('#fields');
