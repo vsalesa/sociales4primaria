@@ -1,0 +1,13 @@
+{
+  "name": "Gemini Notebook",
+  "serverUrl": "https://notebook.googleapis.com/mcp",
+  "transport": "streamable-http",
+  "projectId": "global-run-241318",
+  "oauth": {
+    "clientName": "notebooklm",
+    "authorizationServer": "https://accounts.google.com/",
+    "scopes": [
+      "https://www.googleapis.com/auth/notebook"
+    ]
+  }
+}
