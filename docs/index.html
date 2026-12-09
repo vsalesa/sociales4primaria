@@ -23,7 +23,54 @@ function show(){let q=quiz[idx];stage.innerHTML='<div class="section-kicker">'+U
 function choose(o,b){if(locked)return;locked=true;let q=quiz[idx],ok=o===q.a;answers.push({q:q.q,a:q.a,o,ok});P[q.id]={last:ok};save();grid();document.querySelectorAll('#options button').forEach(x=>{x.disabled=true;if(!exam&&x.textContent===q.a)x.classList.add('good');if(!exam&&x===b&&!ok)x.classList.add('bad')});if(exam)b.classList.add('active');let fb=document.getElementById('feedback');fb.className='game-feedback';fb.textContent=exam?'Respuesta registrada.':ok?'¡Pista recuperada! '+q.a:'Respuesta correcta: '+q.a+'. '+q.summary;document.getElementById('next').disabled=false}
 function advance(){idx++;locked=false;if(idx<quiz.length)show();else{let n=answers.filter(a=>a.ok).length;stage.innerHTML='<h2>'+n+' / '+quiz.length+' pistas recuperadas</h2>'+answers.map(a=>'<details><summary>'+(a.ok?'✓ ':'✗ ')+a.q+'</summary><p>Tu respuesta: '+a.o+'</p><p>Correcta: '+a.a+'</p></details>').join('')+'<div class="row"><button class="primary" onclick="go(\'Museo\')">Ver mi museo</button><button onclick="go(\'Practicar\')">Practicar más</button></div>'}}
 function museum(){stage.innerHTML='<h2>Mi museo de hallazgos</h2>'+meter()+UNITS.map((u,i)=>'<article><div class="section-kicker">Colección '+roman[i]+'</div><h3>'+icons[i]+' '+objects[i]+'</h3><p>'+count(i)+'/8 pistas recuperadas · '+(count(i)===8?'Colección completa':'Investigación abierta')+'</p><div class="meter"><div style="width:'+count(i)/8*100+'%"></div></div></article>').join('')+'<div class="row"><button class="primary" onclick="exam=false;launch(-2)">Repasar errores</button><button onclick="if(confirm(\'¿Reiniciar el progreso?\')){P={};save();go(\'Museo\')}">Reiniciar</button></div><p class="muted">Progreso guardado solo en este navegador.</p>'}
-function media(){stage.innerHTML='<h2>Biblioteca multimedia</h2><p>Importa la fuente del tema en NotebookLM. Añade después los enlaces de tus recursos generados.</p><p><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">Abrir NotebookLM</a> · <a href="notebooklm/fuente.txt" download>Descargar fuente</a> · <a href="notebooklm/prompts.txt" download>Instrucciones</a></p><article id="fields"></article><p class="muted">Los enlaces se guardan en este navegador. Las URL directas a MP3 y MP4 se reproducen aquí; otros recursos se abren fuera.</p>';[['notebook','Cuaderno'],['audio','Podcast MP3'],['video','Vídeo MP4'],['infografia','Infografía'],['slides','Presentación']].forEach(([k,label])=>{let d=document.createElement('div');d.className='media-row';let l=document.createElement('label');l.textContent=label;let i=document.createElement('input');i.type='url';i.className='media-input';i.value=localStorage.getItem('arch4-'+k)||'';i.placeholder='https://…';l.append(i);let b=document.createElement('button');b.textContent='Guardar enlace';b.onclick=()=>{try{let u=new URL(i.value);if(!['http:','https:'].includes(u.protocol))throw Error();localStorage.setItem('arch4-'+k,u.href);media()}catch{alert('Introduce una URL web válida')}};let r=document.createElement('button');r.textContent='Quitar';r.onclick=()=>{localStorage.removeItem('arch4-'+k);media()};d.append(l,b,r);try{let u=new URL(i.value);if(['http:','https:'].includes(u.protocol)){let a=document.createElement('a');a.textContent=' Abrir recurso ↗';a.href=u.href;a.target='_blank';a.rel='noopener';d.append(a);if((k==='audio'&&/\.(mp3|wav|m4a|ogg)$/i.test(u.pathname))||(k==='video'&&/\.(mp4|webm)$/i.test(u.pathname))){let p=document.createElement(k);p.controls=true;p.preload='none';p.src=u.href;p.className='media-player';d.append(p)}}}catch{}document.getElementById('fields').append(d)})}
+function media(){renderMediaLibrary();}
+let mediaManifest;
+function notebookLink(label, href){
+  const link = document.createElement('a');
+  link.textContent = label;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  return link;
+}
+async function renderMediaLibrary(){
+  stage.innerHTML = '<h2>Biblioteca multimedia</h2><p id="notebook-status" role="status">Cargando recursos de NotebookLM…</p><p><a href="notebooklm/fuente.txt" download>Descargar fuente</a> · <a href="notebooklm/prompts.txt" download>Instrucciones</a></p><article id="notebook-resources"></article><article><details><summary>Mis enlaces</summary><div id="fields"></div><p class="muted">Tus enlaces se guardan en este navegador.</p></details></article>';
+  const list = stage.querySelector('#notebook-resources');
+  const status = stage.querySelector('#notebook-status');
+  customMedia();
+  try {
+    mediaManifest ??= fetch('notebooklm/manifest.json').then(response => {
+      if (!response.ok) throw new Error('No se pudo cargar el inventario');
+      return response.json();
+    }).catch(error => {
+      mediaManifest = undefined;
+      throw error;
+    });
+    const {notebook, resources} = await mediaManifest;
+    if (!list.isConnected) return;
+    const notebookHeading = document.createElement('h3');
+    notebookHeading.append(notebookLink(notebook.title, notebook.url));
+    list.append(notebookHeading);
+    for (const resource of resources){
+      const row = document.createElement('div');
+      row.className = 'media-row';
+      const type = document.createElement('strong');
+      type.textContent = resource.type;
+      row.append(type, notebookLink(resource.title, resource.url));
+      list.append(row);
+    }
+    status.textContent = 'Para abrir los recursos, inicia sesión con una cuenta que tenga acceso al cuaderno.';
+  } catch {
+    if (!list.isConnected) return;
+    status.textContent = 'No se pudo cargar la biblioteca. Puedes abrir el cuaderno directamente.';
+    list.append(notebookLink('Abrir el cuaderno de NotebookLM', 'https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2'));
+  }
+}
+function customMedia(){
+  const fields = stage.querySelector('#fields');
+  fields.replaceChildren();
+  [['notebook','Cuaderno'],['audio','Podcast MP3'],['video','Vídeo MP4'],['infografia','Infografía'],['slides','Presentación']].forEach(([k,label])=>{let d=document.createElement('div');d.className='media-row';let l=document.createElement('label');l.textContent=label;let i=document.createElement('input');i.type='url';i.className='media-input';i.value=localStorage.getItem('arch4-'+k)||'';i.placeholder='https://…';l.append(i);let b=document.createElement('button');b.textContent='Guardar enlace';b.onclick=()=>{try{let u=new URL(i.value);if(!['http:','https:'].includes(u.protocol))throw Error();localStorage.setItem('arch4-'+k,u.href);customMedia()}catch{alert('Introduce una URL web válida')}};let r=document.createElement('button');r.textContent='Quitar';r.onclick=()=>{localStorage.removeItem('arch4-'+k);customMedia()};d.append(l,b,r);try{let u=new URL(i.value);if(['http:','https:'].includes(u.protocol)){let a=document.createElement('a');a.textContent=' Abrir recurso ↗';a.href=u.href;a.target='_blank';a.rel='noopener';d.append(a);if((k==='audio'&&/\.(mp3|wav|m4a|ogg)$/i.test(u.pathname))||(k==='video'&&/\.(mp4|webm)$/i.test(u.pathname))){let p=document.createElement(k);p.controls=true;p.preload='none';p.src=u.href;p.className='media-player';d.append(p)}}}catch{}fields.append(d)});
+}
 
 const scenes=[
 '<path fill="#8ca96b" d="M0 100Q40 50 110 100T240 85T360 100V200H0Z"/><path fill="#d5bb78" d="M0 150Q100 120 200 155T360 140V200H0Z"/><g stroke="#654b35" stroke-width="3"><path fill="#e1c48b" d="M25 117L70 85 115 117V173H25Z"/><path fill="#9e6843" d="M17 119L70 78 123 119Z"/><rect x="60" y="139" width="21" height="34" fill="#6b4c32"/><ellipse cx="225" cy="146" rx="50" ry="25" fill="#b9a78a"/><path fill="#e1c48b" d="M189 147V102L225 78 260 102V147Z"/><path fill="#866043" d="M182 103L225 66 267 103Z"/><rect x="218" y="120" width="14" height="28" fill="#6b4c32"/></g><g transform="translate(292 125)" stroke="#75452f" stroke-width="3"><path fill="#cb7950" d="M-15-19H15L12-8Q38 22 17 42H-17Q-38 22-12-8Z"/><path d="M-23 13H23M-24 23H24" stroke="#f1bf75"/></g>',
