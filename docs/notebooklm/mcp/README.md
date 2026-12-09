@@ -14,3 +14,4 @@ El MCP gestiona cuadernos y fuentes. Los recursos de Studio, como el podcast, el
 
 - [Documentación del servidor MCP de Google](https://developers.google.com/notebook/docs/mcp)
 - [Autenticación para apps de ChatGPT](https://developers.openai.com/apps-sdk/build/auth)
+client_id: 816798510140-ea8k7epf7rjlq1v28hm9ff5m1ore12ds.apps.googleusercontent.com
