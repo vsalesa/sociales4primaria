@@ -2,7 +2,7 @@
   "notebook": {
     "title": "Misión Arqueológica – Sociales 4.º de Primaria",
     "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2",
-    "access": "restricted"
+    "access": "public"
   },
   "resources": [
     {
@@ -26,25 +26,25 @@
     {
       "type": "Infografía",
       "title": "Comparativa: Íberos y Celtas",
-      "path": null,
+      "path": "notebooklm/recursos/iberos-y-celtas.png",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/058a5896-f738-4c62-b5b2-d64c98f047e7"
     },
     {
       "type": "Infografía",
       "title": "Viaje a la Edad Antigua",
-      "path": null,
+      "path": "notebooklm/recursos/viaje-a-la-edad-antigua.png",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/f8c16629-f2a8-4af5-8472-b715ed4f3f54"
     },
     {
       "type": "Presentación",
       "title": "El Crisol de la Edad Antigua",
-      "path": null,
+      "path": "notebooklm/recursos/el-crisol-de-la-edad-antigua.pdf",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/ad8e5e79-dd8b-41a8-928f-92f45a20b5a3"
     },
     {
       "type": "Presentación",
       "title": "Roma y la Conquista de Hispania",
-      "path": null,
+      "path": "notebooklm/recursos/roma-y-la-conquista-de-hispania.pdf",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/a0a17846-bfa7-4c52-a855-200b5b775a12"
     },
     {
@@ -92,7 +92,7 @@
     {
       "type": "Cómic",
       "title": "La antigua Grecia ciudad a ciudad",
-      "path": null,
+      "path": "notebooklm/recursos/la-antigua-grecia-ciudad-a-ciudad.pdf",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/b1c5c28f-7bbd-4668-88ba-b5d09e9cc10b"
     }
   ]

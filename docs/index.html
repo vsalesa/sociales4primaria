@@ -56,10 +56,33 @@ async function renderMediaLibrary(){
       row.className = 'media-row';
       const type = document.createElement('strong');
       type.textContent = resource.type;
-      row.append(type, notebookLink(resource.title, resource.url));
+      if (resource.path){
+        row.append(type, notebookLink(resource.title, resource.path), notebookLink('Abrir en NotebookLM', resource.url));
+        const preview = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Ver aquí';
+        preview.append(summary);
+        preview.addEventListener('toggle', () => {
+          if (!preview.open || preview.querySelector('img, iframe')) return;
+          const isPdf = resource.path.endsWith('.pdf');
+          const viewer = document.createElement(isPdf ? 'iframe' : 'img');
+          viewer.src = resource.path;
+          viewer.style.width = '100%';
+          if (isPdf){
+            viewer.title = resource.title;
+            viewer.style.height = '70vh';
+          } else {
+            viewer.alt = resource.title;
+          }
+          preview.append(viewer);
+        });
+        row.append(preview);
+      } else {
+        row.append(type, notebookLink(resource.title, resource.url));
+      }
       list.append(row);
     }
-    status.textContent = 'Para abrir los recursos, inicia sesión con una cuenta que tenga acceso al cuaderno.';
+    status.textContent = 'Los recursos con «Ver aquí» se pueden consultar en la biblioteca. Los demás se abren en NotebookLM.';
   } catch {
     if (!list.isConnected) return;
     status.textContent = 'No se pudo cargar la biblioteca. Puedes abrir el cuaderno directamente.';
