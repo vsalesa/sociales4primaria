@@ -1,0 +1,9 @@
+MISIÓN ARQUEOLÓGICA · 4.º PRIMARIA
+
+1. Crea un cuaderno en NotebookLM e importa fuente.txt.
+2. Genera un resumen de audio: dos exploradores guían a una niña de 9 años por seis excavaciones. Español de España, frases breves, una pregunta de recuperación por etapa. 6–8 minutos si la configuración lo permite.
+3. Genera un vídeo: reconstruye los seis yacimientos con ilustraciones, cronología y mapas. Distingue polis y colonia, ágora y acrópolis, íberos y celtas, patricios y plebeyos.
+4. Genera una infografía: mapa mental de las seis etapas, objetos arqueológicos y fechas clave.
+5. Genera una presentación: una diapositiva de portada, seis de contenido, una cronología y una de preguntas.
+6. Genera tarjetas y un cuestionario con explicaciones para los errores. Usa exclusivamente la fuente y adapta el vocabulario a 9 años.
+7. Descarga los recursos o comparte sus enlaces y añádelos en la sección NotebookLM de la web. El cuaderno requiere los permisos de Google correspondientes. No publiques fotografías del libro ni información personal de la menor.
