@@ -7,6 +7,7 @@
   const phone=narrow.matches||(coarse.matches&&short.matches&&medium.matches);
   root.dataset.layout=phone?'phone':medium.matches?'tablet':'desktop';
   root.dataset.touch=coarse.matches||navigator.maxTouchPoints>0?'true':'false';
+  const ua=navigator.userAgent||'',platform=navigator.platform||'';root.dataset.platform=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1))?'ios':'other';
  }
  update();[narrow,coarse,short,medium].forEach(q=>{if(q.addEventListener)q.addEventListener('change',update);else q.addListener(update)});
  window.addEventListener('resize',update,{passive:true});
@@ -1045,6 +1046,64 @@ nlOpen=function(r){
  dialog.addEventListener('close',dispose,{once:true,signal});
  nativeFull();
 };
+
+
+/* Consistent local outline iconography. */
+const uiGlyphs={
+ '🏠':'M3 10 12 3 21 10V21H15V14H9V21H3Z',
+ '🏺':'M8 3H16M9 3V7L6 12A7 7 0 0 0 18 12L15 7V3M7 8H5A3 3 0 0 0 5 14H6M17 8H19A3 3 0 0 1 19 14H18',
+ '🏛':'M3 9 12 3 21 9ZM3 21H21M5 18H19M7 9V18M12 9V18M17 9V18',
+ '⛵':'M12 3V16M12 3 21 14H12M9 6 3 14H9M3 17H21L18 21H6Z',
+ '🏟':'M3 12A9 7 0 1 0 21 12A9 7 0 1 0 3 12M7 12A5 3 0 1 0 17 12A5 3 0 1 0 7 12',
+ '🛡':'M12 3 4 6V12Q4 18 12 22Q20 18 20 12V6ZM8 12H16M12 8V16',
+ '🛤':'M8 3 3 21M16 3 21 21M6 9H18M5 15H19M4 20H20',
+ '🏘':'M2 12 7 7 12 12M4 12V21H10V12M12 8 17 3 22 8M14 8V21H20V8',
+ '🌾':'M12 22V3M12 8Q5 8 5 3Q12 3 12 8M12 13Q19 13 19 8Q12 8 12 13M12 18Q5 18 5 13Q12 13 12 18',
+ '🐑':'M5 8Q3 3 9 5Q12 1 15 5Q21 3 19 8L22 11 20 15H17L15 18H7L3 14ZM7 18V21M15 18V21M19 11H19.1',
+ '🔥':'M12 22Q4 22 4 15Q4 11 8 8Q8 12 10 12Q14 6 12 2Q21 9 20 15Q20 22 12 22Z',
+ '🔤':'M3 18 8 5 13 18M5 13H11M15 9H21M18 9V18',
+ '⚓':'M10 5A2 2 0 1 0 14 5A2 2 0 1 0 10 5M12 7V21M8 11H16M3 14V18L6 16M21 14V18L18 16M3 16Q6 21 12 21Q18 21 21 16',
+ '🧭':'M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M16 8 14 14 8 16 10 10Z',
+ '🗺':'M3 5 9 3 15 5 21 3V19L15 21 9 19 3 21ZM9 3V19M15 5V21',
+ '⚡':'M13 2 4 14H11L10 22 20 9H13Z',
+ '🗳':'M8 3 18 8 14 15 4 10ZM4 13H2V21H22V13H18M7 17H17',
+ '👥':'M6 7A3 3 0 1 0 12 7A3 3 0 1 0 6 7M3 21V17A6 6 0 0 1 15 17V21M16 4A3 3 0 0 1 16 10M18 13Q21 14 21 21',
+ '🧱':'M3 5H21V19H3ZM3 10H21M3 14H21M9 5V10M15 10V14M9 14V19',
+ '🧺':'M3 10 6 21H18L21 10ZM7 10 12 3 17 10M9 13 10 17M15 13 14 17',
+ '📚':'M4 4H9V20H4ZM9 4H14V20H9ZM15 5 19 4 23 19 19 20Z',
+ '🏃':'M13 4A2 2 0 1 0 17 4A2 2 0 1 0 13 4M8 10 12 7 16 11 20 12M12 7 10 14 15 17V22M10 14 7 19H3',
+ '🎭':'M3 5Q9 8 15 5V12Q15 19 9 21Q3 19 3 12ZM15 7 21 5V12Q21 18 16 20M6 11H7M11 11H12M6 15Q9 18 12 15',
+ '🌊':'M2 9Q6 9 8 5Q12 5 16 9H22M2 15Q6 15 8 11Q12 11 16 15H22M2 21Q6 21 8 17Q12 17 16 21H22',
+ '⚔':'M3 3 6 4 19 17 17 19 4 6ZM14 18 18 14M19 19 22 22M21 3 18 4 12 10M8 14 4 18M3 21 6 18',
+ '⌛':'M5 3H19M5 21H19M7 3V7L17 17V21M17 3V7L7 17V21',
+ '⏳':'M5 3H19M5 21H19M7 3V7L17 17V21M17 3V7L7 17V21',
+ '👑':'M3 6 7 12 12 4 17 12 21 6 19 20H5Z',
+ '⛓':'M10 7 13 4A5 5 0 0 1 20 11L17 14M14 17 11 20A5 5 0 0 1 4 13L7 10M8 16 16 8',
+ '👩':'M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7M4 21V17A8 8 0 0 1 20 17V21',
+ '🗂':'M3 7H10L12 9H21V21H3ZM5 3H18V7',
+ '🔎':'M3 10A7 7 0 1 0 17 10A7 7 0 1 0 3 10M15 15 21 21',
+ '📝':'M4 3H17V21H4ZM7 7H14M7 11H11M10 18 12 14 20 6 23 9 15 17Z',
+ '🎧':'M3 14V12A9 9 0 0 1 21 12V14M3 13H7V21H3ZM17 13H21V21H17Z',
+ '📖':'M3 4H8Q12 4 12 8Q12 4 16 4H21V19H16Q12 19 12 21Q12 19 8 19H3ZM12 8V21',
+ '🎬':'M3 9H21V21H3ZM3 9 2 5 20 2 21 6ZM6 4 9 8M13 3 16 7',
+ '🖼':'M3 3H21V21H3ZM4 17 9 11 14 16 17 13 21 18M15 8A2 2 0 1 0 19 8A2 2 0 1 0 15 8',
+ '📽':'M3 4H21V16H3ZM12 16V21M8 21H16M8 8 15 10 8 12Z',
+ '🧠':'M12 4V20M12 4Q6 0 4 6Q0 9 4 13Q2 19 8 20Q11 23 12 20M12 4Q18 0 20 6Q24 9 20 13Q22 19 16 20Q13 23 12 20M4 9H8M16 9H20',
+ '📜':'M6 3H18V18Q18 21 15 21H6Q3 21 3 18H15Q15 21 18 21M6 3Q3 3 3 6H6M9 7H15M9 11H15',
+ '⚙':'M12 3V6M12 18V21M3 12H6M18 12H21M5 5 7 7M17 17 19 19M5 19 7 17M17 7 19 5M6 12A6 6 0 1 0 18 12A6 6 0 1 0 6 12M10 12A2 2 0 1 0 14 12A2 2 0 1 0 10 12',
+ '🎒':'M6 7H18Q21 7 21 10V21H3V10Q3 7 6 7M8 7V5Q8 2 12 2Q16 2 16 5V7M7 15H17V21',
+ '📥':'M12 3V15M7 10 12 15 17 10M3 14V21H21V14',
+ '☰':'M4 6H20M4 12H20M4 18H20',
+ '★':'M12 3 15 9 22 10 17 15 18 22 12 19 6 22 7 15 2 10 9 9Z'
+};
+const svgNS='http://www.w3.org/2000/svg';
+function uiIcon(g){const d=uiGlyphs[g.replace(/\uFE0F/g,'')];if(!d)return null;const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','ui-svg-icon');const p=document.createElementNS(svgNS,'path');p.setAttribute('d',d);svg.append(p);return svg}
+const glyphPattern=/[\p{Extended_Pictographic}\u2630\u2605]\uFE0F?/gu;
+function replaceUiGlyphs(root){if(!root||root.nodeType!==1||root.closest('svg,canvas,script,style,textarea,input,option'))return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement&&!n.parentElement.closest('svg,script,style,textarea,input,option')&&[...n.data.matchAll(glyphPattern)].some(m=>uiGlyphs[m[0].replace(/\uFE0F/g,'')]))nodes.push(n)}
+ for(const n of nodes){const frag=document.createDocumentFragment();let offset=0;for(const m of n.data.matchAll(glyphPattern)){const icon=uiIcon(m[0]);if(!icon)continue;frag.append(n.data.slice(offset,m.index),icon);offset=m.index+m[0].length}frag.append(n.data.slice(offset));n.replaceWith(frag)}
+}
+const iconObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){replaceUiGlyphs(r.target.parentElement);continue}for(const n of r.addedNodes)if(n.nodeType===1)replaceUiGlyphs(n);else if(n.nodeType===3)replaceUiGlyphs(n.parentElement)}});
+replaceUiGlyphs(document.body);iconObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
 
 go('Inicio');nlLoadLocal();
 </script></body></html>
