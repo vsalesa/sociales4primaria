@@ -128,6 +128,28 @@ html[data-layout="phone"] body:has(.nl-dialog[open]) .mobile-dock,html[data-layo
 @media(max-height:500px) and (orientation:landscape){html[data-layout="phone"] .mobile-dock button{min-height:42px;flex-direction:row;gap:4px}html[data-layout="phone"] .mobile-dock-menu:not([hidden]){bottom:calc(51px + env(safe-area-inset-bottom))}html[data-layout="phone"] footer{padding-bottom:60px}html[data-layout="phone"] .book-surface{max-height:55dvh}}
 html[data-layout="tablet"] #stage{margin:0 auto;padding:15px 16px 22px}
 html[data-layout="tablet"] .notebook:before{display:none}
+</style><style id="paper-real-and-dock-fix">
+/* The inherited desktop theme hides ALL nav button spans. Override it explicitly. */
+html[data-layout="phone"] .mobile-dock button>span.dock-symbol,html[data-layout="phone"] .mobile-dock button>span.dock-text{display:block!important;visibility:visible!important;opacity:1!important;flex:none;color:inherit}
+html[data-layout="phone"] .mobile-dock button>span.dock-text{font-size:11px;line-height:1.2;font-weight:800;white-space:nowrap;overflow:visible}
+html[data-layout="phone"] .mobile-dock{overflow:visible;min-height:60px}
+html[data-layout="phone"] .mobile-dock button{min-height:55px;gap:3px}
+.real-paper-reader{min-width:0;background:#e8d0a6;border:1px solid #b98f54;border-radius:8px;padding:8px}
+.paper-reader-top,.paper-reader-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}
+.paper-reader-top button{font-size:13px;padding:6px 9px;min-height:44px}
+.paper-reader-hint{font-size:14px;color:#664b2c;margin:7px 0}
+.paper-reader-frame{display:flex;align-items:center;justify-content:center;position:relative;max-width:100%;overflow:hidden;min-height:100px;background:#a78a57;border-radius:4px}
+.paper-flip-book{height:100%;max-width:100%;margin:auto}
+.paper-reader-controls{margin-top:7px}.paper-reader-controls button{flex:1;min-height:48px}
+.paper-reader-range{flex-basis:100%;width:100%;accent-color:#47775c}
+.paper-reader-counter{font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper-reader-status{font-size:14px;text-align:center;padding:8px}
+.paper-reader-status[hidden]{display:none}
+@media(max-width:350px){html[data-layout="phone"] .mobile-dock button>span.dock-text{font-size:9px}}
+html[data-layout="phone"] .real-paper-reader{padding:3px;border:0;border-radius:0}
+html[data-layout="phone"] .paper-reader-top button{font-size:12px;padding:5px}
+html[data-layout="phone"] .paper-reader-controls{position:sticky;bottom:0;background:#e8d0a6;padding:4px 0;z-index:5}
+html[data-layout="phone"] .paper-reader-controls button{font-size:14px;padding:5px}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -647,6 +669,76 @@ const dockOldGo=go;go=function(v){dockClose();dockOldGo(v);dockSync()};
 document.addEventListener('pointerdown',e=>{if(!dockMenu.hidden&&!dock.contains(e.target)&&!dockMenu.contains(e.target))dockClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dockMenu.hidden){dockClose();dockMore.focus()}});
 window.addEventListener('resize',()=>{if(document.documentElement.dataset.layout!=='phone')dockClose()},{passive:true});
+
+
+/* Real paper curl for the comic. Retain the existing PDF reader as a fallback. */
+const standardPdfReader=nlPdf;
+let paperLibrary;
+function loadPaperLibrary(){
+ if(window.St?.PageFlip)return Promise.resolve(window.St.PageFlip);
+ if(!paperLibrary)paperLibrary=new Promise((resolve,reject)=>{
+  const urls=['https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js','https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js'];
+  function attempt(i){
+   if(i>=urls.length){reject(Error('Biblioteca de páginas no disponible'));return}
+   const script=document.createElement('script');script.src=urls[i];script.async=true;
+   let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);if(ok&&window.St?.PageFlip)resolve(window.St.PageFlip);else{script.remove();attempt(i+1)}};
+   const timer=setTimeout(()=>finish(false),8000);script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
+  }attempt(0)
+ }).catch(e=>{paperLibrary=undefined;throw e});return paperLibrary
+}
+nlPdf=async function(host,src,token){
+ if(!/ciudad-a-ciudad/i.test(src)||matchMedia('(prefers-reduced-motion: reduce)').matches){return standardPdfReader(host,src,token)}
+ let dead=false,task,flip,activeRender,doc,urls=[],resizeObserver,keyboard,epoch=0;
+ const shell=nlEl('section','real-paper-reader'),top=nlEl('div','paper-reader-top'),message=nlEl('p','paper-reader-status','Preparando el cómic interactivo…'),frame=nlEl('div','paper-reader-frame'),book=nlEl('div','paper-flip-book'),controls=nlEl('div','paper-reader-controls'),counter=nlEl('strong','paper-reader-counter','');
+ const normal=nlBtn('Lectura normal / zoom',fallback),prev=nlBtn('‹ Anterior',()=>flip?.flipPrev('bottom')),next=nlBtn('Pasar hoja ›',()=>flip?.flipNext('bottom'));
+ next.className='primary';prev.disabled=next.disabled=true;
+ const range=nlEl('input','paper-reader-range');range.type='range';range.min='1';range.value='1';range.disabled=true;range.setAttribute('aria-label','Seleccionar página');
+ top.append(nlEl('strong','','📖 Libro interactivo'),normal);
+ frame.append(book);controls.append(prev,counter,next,range);
+ shell.append(top,nlEl('p','paper-reader-hint','Arrastra una esquina de la hoja hacia el otro lado o pulsa «Pasar hoja».',),message,frame,controls);
+ host.replaceChildren(shell);
+ const valid=()=>!dead&&token===nlGeneration&&host.isConnected;
+ function cleanup(){if(dead)return;dead=true;epoch++;try{activeRender?.cancel()}catch{}try{flip?.destroy()}catch{}try{task?.destroy()?.catch(()=>{})}catch{}resizeObserver?.disconnect();if(keyboard)document.removeEventListener('keydown',keyboard);for(const u of urls)URL.revokeObjectURL(u);urls=[]}
+ function fallback(){if(!valid())return;cleanup();host.replaceChildren();standardPdfReader(host,src,token)}
+ nlCleanup=cleanup;
+ function sync(){
+  if(!flip||!valid())return;
+  const i=flip.getCurrentPageIndex(),n=flip.getPageCount();counter.textContent=(i+1)+' / '+n;range.value=String(i+1);prev.disabled=i<=0;next.disabled=i>=n-1;
+ }
+ try{
+  const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+  nlPdfModule??=import(base+'pdf.min.mjs').catch(e=>{nlPdfModule=undefined;throw e});
+  const [pdfjs,PageFlip]=await Promise.all([nlPdfModule,loadPaperLibrary()]);
+  if(!valid())return;pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';task=pdfjs.getDocument({url:src,isEvalSupported:false});doc=await task.promise;if(!valid())return;
+  const total=doc.numPages,first=await doc.getPage(1),vp=first.getViewport({scale:1}),ratio=vp.height/vp.width;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+  // Compress the render into image blobs; avoid retaining many large PDF canvases.
+  for(let i=1;i<=total;i++){
+   if(!valid())return;message.textContent='Preparando hojas '+i+' de '+total+'…';
+   const page=i===1?first:await doc.getPage(i);if(!valid())return;
+   const raw=page.getViewport({scale:1}),v=page.getViewport({scale:Math.min(1400/Math.max(raw.width,raw.height),2)});
+   canvas.width=Math.ceil(v.width);canvas.height=Math.ceil(v.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   activeRender=page.render({canvasContext:ctx,viewport:v,background:'#fff'});await activeRender.promise;activeRender=null;
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
+   if(!valid())return;if(!blob)throw Error('No se pudo preparar la hoja');
+   urls.push(URL.createObjectURL(blob));page.cleanup();
+  }
+  canvas.width=canvas.height=1;
+  if(!valid())return;range.max=String(total);range.disabled=false;
+  const width=Math.max(180,Math.floor(frame.clientWidth||300)),phone=document.documentElement.dataset.layout==='phone';
+  const maxHeight=Math.max(180,Math.floor(innerHeight*(phone ? .65 : .70))),singleWidth=Math.max(120,Math.floor(Math.min(width, maxHeight/ratio,650))),pageWidth=Math.max(100,phone?singleWidth:Math.min(Math.floor(width/2),singleWidth)),pageHeight=Math.max(100,Math.round(pageWidth*ratio));
+  // StPageFlip switches to a single page when container width is less than 2*minWidth.
+  // Keep the mobile book bounded to one page and let the desktop use two.
+  frame.style.height=pageHeight+'px';frame.style.width='100%';
+  if(phone){book.style.width=pageWidth+'px';book.style.maxWidth='100%'}else book.style.width='100%';
+  flip=new PageFlip(book,{width:pageWidth,height:pageHeight,size:'stretch',minWidth:Math.max(100,Math.floor(pageWidth*.86)),maxWidth:pageWidth,minHeight:Math.max(100,Math.floor(pageHeight*.86)),maxHeight:pageHeight,drawShadow:true,maxShadowOpacity:.75,flippingTime:800,usePortrait:true,autoSize:false,showCover:false,mobileScrollSupport:true,swipeDistance:18,disableFlipByClick:false});
+  flip.on('init',()=>{if(!valid())return;message.textContent='';message.hidden=true;sync()});flip.on('flip',sync);flip.on('changeOrientation',sync);flip.loadFromImages(urls);
+  range.onchange=()=>{if(valid())flip.turnToPage(Number(range.value)-1)};
+  keyboard=e=>{if(!valid()||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();flip.flipNext('bottom')}else if(e.key==='ArrowLeft'){e.preventDefault();flip.flipPrev('bottom')}};
+  document.addEventListener('keydown',keyboard);
+  message.textContent='';message.hidden=true;sync();
+ }catch(e){if(!valid())return;message.textContent='No se ha podido iniciar el libro interactivo. Se abrirá el lector normal.';fallback()}
+};
 
 go('Inicio');nlLoadLocal();
 </script></body></html>
