@@ -62,25 +62,25 @@
     {
       "type": "Tarjetas",
       "title": "Historia Tarjetas",
-      "path": null,
+      "path": "notebooklm/recursos/historia-tarjetas.csv",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/9b3b66df-5e26-4397-bfc4-6ea22cb113ad"
     },
     {
       "type": "Tarjetas",
       "title": "Colonización Mediterránea Tarjetas",
-      "path": null,
+      "path": "notebooklm/recursos/colonizacion-mediterranea-tarjetas.csv",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/45715339-8e57-4314-818e-623947d11b57"
     },
     {
       "type": "Cuestionario",
       "title": "Historia Cuestionario",
-      "path": null,
+      "path": "notebooklm/recursos/historia-cuestionario.json",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/78a18c9d-62ab-48d5-a4cb-ddf4ea2087e2"
     },
     {
       "type": "Cuestionario",
       "title": "Historia Test",
-      "path": null,
+      "path": "notebooklm/recursos/historia-test.json",
       "url": "https://notebook.google.com/notebook/8da5b98e-2306-42ee-9759-bc9b9740bfc2/artifact/3db0bb40-1d42-47f0-aa72-6cc87cdbdba2"
     },
     {

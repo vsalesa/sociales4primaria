@@ -1,0 +1,138 @@
+[
+  {
+    "question": "¿Qué rasgo cultural diferenciaba a los íberos de los celtas en la península ibérica según sus realizaciones culturales?",
+    "options": [
+      "Vivían en poblados fortificados denominados castros.",
+      "Se organizaban socialmente en tribus independientes.",
+      "Incineraban a sus fallecidos para guardar las cenizas.",
+      "Tenían su propia escritura y acuñaban monedas."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "¿Cuáles de las siguientes afirmaciones corresponden a los logros y asentamientos de los fenicios en la península ibérica?",
+    "options": [
+      "Aportaron un alfabeto que sirvió de antecedente al sistema de escritura actual.",
+      "Crearon el sistema democrático de gobierno en sus colonias.",
+      "Fundaron la ciudad de Cádiz hacia el año 1000 a. C.",
+      "Se establecieron principalmente en la costa andaluza y en las islas Baleares."
+    ],
+    "correctIndices": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "A pesar de ser ciudades totalmente independientes con sus propias leyes y ejércitos, ¿qué elemento mantenía unidos a los habitantes de las distintas polis griegas?",
+    "options": [
+      "La compartición de una misma lengua y de elementos culturales comunes.",
+      "La presencia de un ejército unificado dirigido desde el monte Olimpo.",
+      "La obligación de aplicar el mismo sistema democrático en cada ciudad.",
+      "La sumisión política a un único rey ubicado en la ciudad de Atenas."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "Si un ciudadano de la antigua Grecia quería hacer compras, enterarse de las noticias y comerciar en su ciudad, ¿a qué espacio de la polis debía acudir?",
+    "options": [
+      "Al estadio.",
+      "Al castro.",
+      "A la acrópolis.",
+      "Al ágora."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "En la polis de Atenas se desarrolló la democracia o gobierno del pueblo. Sin embargo, ¿quiénes carecían de derechos de ciudadanía activa?",
+    "options": [
+      "Los hombres libres nacidos en Atenas. · Tu respuesta",
+      "Las personas esclavas.",
+      "Las mujeres.",
+      "Los extranjeros."
+    ],
+    "correctIndices": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "¿En qué orden territorial llevaron a cabo las legiones romanas el proceso de conquista de Hispania?",
+    "options": [
+      "Comenzaron por la zona oeste de Lusitania antes de avanzar hacia el este.",
+      "Primero la costa mediterránea, después el interior y finalmente el norte.",
+      "Primero las regiones del norte, seguidas del centro interior y al final el sur.",
+      "Conquistaron de forma simultánea todo el territorio peninsular en una sola campaña."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "En la sociedad de la Hispania romana, las personas libres se dividían entre patricios y plebeyos. ¿Qué caracterizaba al grupo de los plebeyos?",
+    "options": [
+      "Eran personas sin libertad que pertenecían legalmente a un dueño.",
+      "Eran la mayoría de las personas libres y se dedicaban al campo, la artesanía o el comercio.",
+      "Eran exclusivamente gobernadores encargados de dirigir las provincias.",
+      "Eran una minoría muy rica que poseía grandes terrenos y cargos de gobierno."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "¿Cuáles de las siguientes costumbres o formas de organización eran compartidas tanto por los íberos como por los celtas?",
+    "options": [
+      "El rito de incinerar a sus muertos. · Tu respuesta",
+      "La fabricación y uso de moneda propia para comerciar.",
+      "La vivencia en poblados protegidos con defensas.",
+      "Su estructuración en tribus."
+    ],
+    "correctIndices": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Los romanos dividieron el territorio de Hispania en varias provincias para su administración. ¿En cuál de ellas se encontraba situada la ciudad de Zaragoza?",
+    "options": [
+      "Tarraconense.",
+      "Bética.",
+      "Gallaecia.",
+      "Lusitania."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "Los romanos denominaban 'Mare Nostrum' al mar Mediterráneo. ¿A qué pueblo rival tuvieron que enfrentarse y derrotar principalmente para lograr dominar este mar y llegar a Hispania?",
+    "options": [
+      "Fenicios.",
+      "Griegos.",
+      "Celtas.",
+      "Cartagineses."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "Aunque la legislación romana situaba a la mujer bajo la autoridad del padre o del marido, ¿qué actividades sí podían realizar las mujeres libres en Hispania?",
+    "options": [
+      "Gestionar y dirigir sus propios negocios. · Tu respuesta",
+      "Ser nombradas gobernadoras de una provincia romana.",
+      "Ser propietarias de bienes y tierras.",
+      "Desempeñar diversos trabajos."
+    ],
+    "correctIndices": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Para facilitar el comercio en el Mediterráneo, la civilización griega fundó colonias en diversas costas. ¿Cuál de las siguientes ciudades fue una colonia fundada por los griegos en la península ibérica?",
+    "options": [
+      "Cartagena.",
+      "Zaragoza.",
+      "Ampurias.",
+      "Cádiz."
+    ],
+    "correctIndex": 2
+  }
+]

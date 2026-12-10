@@ -1,0 +1,105 @@
+[
+  {
+    "question": "Un grupo de arqueólogos descubre los restos de un antiguo poblado fortificado en el centro de la Península Ibérica. Entre los hallazgos destacan herramientas de hierro avanzadas y evidencias de una economía basada principalmente en la ganadería, pero no se encuentra ningún tipo de moneda ni inscripción alfabética. ¿A qué pueblo pre-romano pertenece con mayor probabilidad este yacimiento y cómo se denominaba su asentamiento?",
+    "options": [
+      "A los íberos, y el asentamiento era un castro.",
+      "A los íberos, y el asentamiento era una polis.",
+      "A los celtas, y el asentamiento era una acrópolis.",
+      "A los celtas, y el asentamiento era un castro."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "Si un comerciante de la Edad Antigua en el sur peninsular utilizaba un sistema de escritura propio y, al fallecer un familiar, incineraba su cuerpo para depositar sus cenizas en una urna, pertenecía a la cultura de los ____.",
+    "answer": "íberos",
+    "explanation": "La combinación de asentamiento en el sur/este, el uso de urnas funerarias para las cenizas incineradas y la posesión de escritura propia define específicamente a los íberos."
+  },
+  {
+    "question": "Analiza el impacto de los pueblos colonizadores del Mediterráneo en la Península Ibérica antes del dominio romano definitivo. ¿Cuáles de las siguientes afirmaciones describen con precisión la presencia y aportaciones de estas civilizaciones?",
+    "options": [
+      "Los griegos establecieron la democracia ateniense como sistema administrativo obligatorio en todas las tribus íberas y celtas.",
+      "Las colonias fundadas por los griegos en las costas peninsulares, tales como Rosas o Ampurias, compartían lengua y cultura helénica a pesar de ser independientes.",
+      "Los fenicios fueron los primeros navegantes mediterráneos en establecerse en la costa andaluza y Baleares, aportando los antecedentes del alfabeto actual.",
+      "Los cartagineses, herederos culturales de los fenicios, establecieron bases estratégicas como Cartagena en su disputa territorial en el Mediterráneo."
+    ],
+    "correctIndices": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "En la polis de Atenas se desarrolló la democracia o «gobierno del pueblo». Sin embargo, ¿por qué este sistema no otorgaba derechos de participación política a la totalidad de los habitantes de la ciudad?",
+    "answer": "La democracia ateniense estaba restringida únicamente a los hombres adultos que poseían el estatus legal de ciudadanos. Las mujeres, los esclavos y los extranjeros quedaban totalmente excluidos de los derechos políticos y de la toma de decisiones.",
+    "explanation": "La ciudadanía en Atenas era un privilegio exclusivo masculino y cerrado que dejaba fuera a la mayoría demográfica de la polis."
+  },
+  {
+    "question": "Un habitante de una polis griega necesita acudir por la mañana al recinto sagrado donde se rinde culto a los dioses olímpicos en los templos y, por la tarde, desea comprar alimentos e intercambiar productos en la plaza del mercado. ¿A qué dos zonas estructuradas de la ciudad debe dirigirse respectivamente?",
+    "options": [
+      "A la acrópolis para los templos y posteriormente al ágora para el mercado.",
+      "A las murallas defensivas para las oraciones y a la academia para el mercado.",
+      "Al gimnasio para los cultos religiosos y al teatro para las compras comerciales.",
+      "Al ágora para los templos y posteriormente a la acrópolis para el mercado."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "El proceso de conquista romana de Hispania dio comienzo en el año 218 a. C. Las legiones avanzaron progresivamente ocupando primero la costa mediterránea, extendiéndose luego hacia el interior y concluyendo su dominio militar en el extremo del ____peninsular.",
+    "answer": "norte",
+    "explanation": "La conquista romana de la península ibérica siguió una secuencia geográfica en tres etapas: costa mediterránea, interior y finalmente la franja norte."
+  },
+  {
+    "question": "En una urbe de la Hispania romana, una mujer libre invierte su capital en la gestión de talleres artesanales y comercios. En esa misma urbe, un numeroso grupo de trabajadores rurales carece totalmente de libertad individual y es propiedad de sus amos. ¿Cómo se clasifican socialmente la empresaria libre y los trabajadores agrícolas?",
+    "options": [
+      "La empresaria es una persona esclava emancipada y los trabajadores son legionarios.",
+      "La empresaria forma parte de la clase plebeya y los trabajadores son personas esclavas.",
+      "La empresaria es patricia de alta aristocracia y los trabajadores son plebeyos sin propiedades.",
+      "La empresaria carece de estatus jurídico y los trabajadores son gobernadores provinciales."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "Para administrar de forma eficaz el extenso territorio hispano, Roma implantó un modelo de vertebración territorial y social. ¿Cuáles de las siguientes medidas formaban parte directa de esta organización?",
+    "options": [
+      "La división territorial de Hispania en provincias bajo el mando político de un gobernador.",
+      "La abolición total de las clases sociales para conceder la ciudadanía patricia a todos los habitantes esclavos.",
+      "La integración urbana de asentamientos como Zaragoza (Caesaraugusta) dentro de la provincia Tarraconense.",
+      "La creación de una amplia red de calzadas romanas para interconectar las principales ciudades."
+    ],
+    "correctIndices": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Explica la causa militar que provocó el desembarco romano en Hispania en el 218 a. C. y menciona qué expresión utilizaban los romanos para referirse al mar Mediterráneo una vez dominada la región.",
+    "answer": "La llegada de los romanos a Hispania en el año 218 a. C. se debió a la guerra contra sus rivales cartagineses por el control comercial y militar del Mediterráneo. Tras derrotar a Cartago y conquistar las costas del imperio, los romanos llamaron al Mediterráneo «Mare Nostrum» («Nuestro mar»).",
+    "explanation": "El conflicto púnico desencadenó la intervención en Hispania, culminando en la completa hegemonía romana sobre la cuenca mediterránea."
+  },
+  {
+    "question": "Un cementerio antiguo revela que sus habitantes incineraban a los fallecidos y guardaban las cenizas. ¿Qué otro rasgo cultural o económico permitiría descartar que el yacimiento sea celta y asegurar que corresponde a la cultura íbera?",
+    "options": [
+      "El hallazgo de monedas acuñadas en el asentamiento y textos con alfabeto propio.",
+      "La evidencia del trabajo del hierro para fabricar herramientas y armas.",
+      "La presencia de tumbas con restos de incineración dentro del recinto.",
+      "La presencia de murallas de piedra para defender el poblado de ataques externos."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "Tras más de un milenio desde su fundación en el 753 a. C., la caída del Imperio romano de Occidente en el año 476 d. C. terminó con la dominación territorial sostenida por su profesional ejército de ____.",
+    "answer": "legionarios",
+    "explanation": "Los legionarios constituían los soldados profesionales del ejército romano que hicieron posible la expansión y control del imperio hasta el año 476 d. C."
+  },
+  {
+    "question": "Los ciudadanos de las polis griegas buscaban desarrollar armónicamente el intelecto y la condición física. ¿En qué instituciones específicas de la ciudad practicaban los hombres las disciplinas filosóficas y científicas, y dónde entrenaban el cuerpo?",
+    "options": [
+      "Desarrollaban la mente en el ágora comercial y entrenaban el cuerpo en los templos de la acrópolis.",
+      "Desarrollaban la mente en escuelas y academias, y ejercitaban el cuerpo en gimnasios y estadios.",
+      "Desarrollaban la mente durante las batallas militares y entrenaban el cuerpo en las bibliotecas.",
+      "Desarrollaban la mente en los castros fortificados y entrenaban el cuerpo en las calzadas."
+    ],
+    "correctIndex": 1
+  }
+]
