@@ -369,6 +369,49 @@ html[data-layout="phone"] body.study-focus #stage,html[data-layout="phone"] #sta
 html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage{display:flex;flex-direction:column;gap:4px}
 html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage .study-focus-toggle{align-self:flex-end}
 html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage .studio-flashcard{flex:1 0 120px;width:100%;border:0!important;border-radius:0!important;min-height:120px;max-height:none}
+</style><style id="flat-svg-graphics">
+/* Illustrations identify actions; feedback is a flat fill, not a frame. */
+html[data-layout="phone"] .visual-home-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:1px 0}
+html[data-layout="phone"] .visual-home-head h2{margin:2px 0;font-size:21px}
+.visual-home-head small{font-weight:650;font-size:12px;color:#785b34;white-space:nowrap}
+.visual-home-progress{display:block;width:100%;height:4px;margin:2px 0 6px;accent-color:#47775c}
+.visual-mission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+html[data-layout="phone"] button.visual-mission{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:3px;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;min-width:0}
+.visual-mission-picture{width:100%;aspect-ratio:1.9;overflow:hidden}
+.visual-mission-picture .art{width:100%;height:100%;max-height:none!important;border-radius:0!important;display:block}
+.visual-mission-meta{padding:1px 2px 5px}
+.visual-mission-meta strong{display:block;font:650 15px/1.2 system-ui}
+.visual-mission-meta small{display:block;font:500 11px/1.3 system-ui;color:#785b34;margin-top:1px}
+html[data-layout="phone"] button.visual-mission:active,html[data-layout="phone"] button.visual-mission:focus-visible{background:#e2ebcc!important;outline:none!important}
+.visual-timeline{width:100%;max-width:640px;margin:auto}
+.visual-timeline svg,.visual-peoples{display:block;width:100%;height:auto;font-family:system-ui,sans-serif}
+.visual-timeline-title{margin:3px 0 0;font-size:23px}
+.visual-timeline-sub{margin:2px 0;font-size:18px}
+.visual-peoples{max-width:640px;margin:auto}
+.visual-event{cursor:pointer;outline:none}
+.visual-event.event-selected .event-fill,.visual-event:active .event-fill,.visual-event:focus-visible .event-fill{fill:#e2ebcc}
+.svg-map-shell{display:flex;flex-direction:column;width:100%;min-height:0;flex:1}
+.svg-map-tools{display:flex;align-items:center;flex-wrap:wrap;gap:2px;flex:none;padding:2px 3px}
+.svg-map-tools button{border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;min-height:40px;padding:4px 7px;font-size:13px}
+.svg-map-tools button:active,.svg-map-tools button:focus-visible{background:#e2ebcc!important;outline:none!important}
+.svg-map-zoom{font:600 12px system-ui;color:#785b34;min-width:37px;text-align:center}
+.svg-map-viewport{width:100%;min-height:320px;height:60dvh;overflow:auto;overscroll-behavior:contain;background:#fff2ce;touch-action:pan-x pan-y;flex:1}
+.svg-map-viewport svg{display:block;max-width:none;max-height:none;font-family:system-ui,sans-serif}
+.svg-map-node{cursor:pointer;outline:none}
+.svg-map-node:not(.root):active .map-hit,.svg-map-node:not(.root):focus-visible .map-hit{fill:#e2ebcc}
+.svg-map-node.root:active .map-hit,.svg-map-node.root:focus-visible .map-hit{fill:#315c42}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .svg-map-shell{min-height:0;height:100%;flex:1}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .svg-map-viewport{height:auto;min-height:0;flex:1}
+html[data-layout="phone"] .notebook>header{border:0!important;padding-bottom:3px}
+html[data-layout="phone"] .mobile-dock{border:0!important;box-shadow:none!important}
+html[data-layout="phone"] .mobile-dock-menu,html[data-layout="phone"] .lite-mission-picker{border:0!important;box-shadow:none!important}
+html[data-layout="phone"] .lite-fact,html[data-layout="phone"] .lite-disclosure,html[data-layout="phone"] .mobile-media-row{border:0!important}
+html[data-layout="phone"] .choices button,html[data-layout="phone"] .nl-dialog .choices button{border:0!important;box-shadow:none!important}
+html[data-layout="phone"] .choices .studio-picked,html[data-layout="phone"] .choices button.active{background:#e2ebcc!important;outline:none!important}
+html[data-layout="phone"] button:not(.primary):not(.good):not(.bad):not(.visual-mission):not(.mobile-dock button):active{outline:none!important;background:#eed7a4!important}
+html[data-layout="phone"] button:focus-visible{outline:none!important;background:#e2ebcc!important}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-category+.mobile-library-category,html[data-layout="phone"][data-platform="ios"] .lite-resource+.lite-resource{border-top:0!important}
+@media(min-width:650px) and (orientation:landscape){html[data-layout="phone"] .visual-mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -1252,6 +1295,86 @@ function mountStudyFocus(){
 const focusStageObserver=new MutationObserver(()=>mountStudyFocus());focusStageObserver.observe(stage,{childList:true});
 const goBeforeFocus=go;go=function(v){if(studyFocus)exitStudyFocus();goBeforeFocus(v);mountStudyFocus()};
 document.addEventListener('fullscreenchange',()=>{if(studyFocus&&!document.fullscreenElement){exitStudyFocus();const b=stage.querySelector('.study-focus-toggle');if(b){b.textContent='⛶';b.setAttribute('aria-label','Pantalla completa')}}});
+
+
+/* Flat illustrated mobile dashboard and SVG learning diagrams. */
+const diagramNS='http://www.w3.org/2000/svg';
+function diagramEl(tag,attrs={},value){const e=document.createElementNS(diagramNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(value!==undefined)e.textContent=value;return e}
+function diagramLines(value,limit){const lines=[];let line='';for(const word of value.split(/\s+/)){if(line&&(line+' '+word).length>limit){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);return lines}
+function diagramText(parent,lines,x,y,attrs={},leading=18){const t=diagramEl('text',{x,y,...attrs});lines.forEach((s,i)=>t.append(diagramEl('tspan',{x,dy:i?leading:0},s)));parent.append(t);return t}
+function diagramAction(g,label,fn){g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',label);g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+function diagramIcon(glyph,x,y,w,color='#47775c'){const icon=uiIcon(glyph);if(!icon)return diagramEl('g');icon.setAttribute('x',x);icon.setAttribute('y',y);icon.setAttribute('width',w);icon.setAttribute('height',w);icon.setAttribute('class','');icon.setAttribute('color',color);return icon}
+function diagramScene(i,x,y,w,height){const src=new DOMParser().parseFromString(art(i),'image/svg+xml').documentElement,item=document.importNode(src,true);item.removeAttribute('class');item.removeAttribute('role');item.setAttribute('aria-hidden','true');for(const [k,v] of Object.entries({x,y,width:w,height}))item.setAttribute(k,v);return item}
+const previousVisualHome=home;
+home=function(){
+ if(!isPhone())return previousVisualHome();
+ stage.replaceChildren();const head=nlEl('div','visual-home-head');head.append(nlEl('h2','lite-title','Elige una misión'),nlEl('small','',all.filter(q=>P[q.id]?.last===true).length+' / '+all.length));stage.append(head);
+ const progress=nlEl('progress','visual-home-progress');progress.max=all.length;progress.value=all.filter(q=>P[q.id]?.last===true).length;progress.setAttribute('aria-label','Pistas recuperadas');stage.append(progress);
+ const grid=nlEl('div','visual-mission-grid');
+ UNITS.forEach((u,i)=>{const b=nlBtn('',()=>{unit=i;go('Yacimientos')});b.className='visual-mission';const picture=nlEl('div','visual-mission-picture');picture.innerHTML=art(i);const meta=nlEl('div','visual-mission-meta');meta.append(nlEl('strong','',u.title),nlEl('small','',count(i)+'/8 pistas'));b.append(picture,meta);grid.append(b)});stage.append(grid);
+};
+timeline=function(){
+ stage.replaceChildren();stage.append(nlEl('h2','visual-timeline-title','Cronología'));
+ const wrap=nlEl('div','visual-timeline'),svg=diagramEl('svg',{viewBox:'0 0 360 454',role:'group','aria-label':'Cronología ilustrada. Cuatro fechas en orden cronológico.'});
+ const palettes=['#47775c','#ad4b35','#785b34','#47775c'],scene=[1,4,4,5],positions=[52,162,272,382];
+ svg.append(diagramEl('path',{d:'M17 16V426',stroke:'#c8a772','stroke-width':2,fill:'none'}));
+ dates.forEach((d,i)=>{const y=positions[i],g=diagramEl('g',{class:'visual-event'}),col=palettes[i];
+ g.append(diagramEl('rect',{class:'event-fill',x:27,y:y-44,width:329,height:105,rx:4,fill:'transparent'}),diagramEl('circle',{cx:17,cy:y,r:5,fill:col}),diagramEl('path',{d:'M24 '+y+'H35',stroke:col,'stroke-width':2,fill:'none'}));
+ diagramText(g,[d[0]],35,y-23,{'font-size':21,'font-weight':800,fill:col});
+ const heading=diagramLines(d[1],19);diagramText(g,heading,35,y,{'font-size':15,'font-weight':700,fill:'#383728'},17);
+ diagramText(g,diagramLines(d[2],24),35,y+19+(heading.length-1)*17,{'font-size':12,fill:'#594b33'},15);
+ g.append(diagramScene(scene[i],224,y-36,127,72));
+ diagramAction(g,d.join('. '),()=>{const was=g.classList.contains('event-selected');svg.querySelectorAll('.visual-event').forEach(x=>{x.classList.toggle('event-selected',!was&&x===g);x.setAttribute('aria-pressed',String(!was&&x===g))})});g.setAttribute('aria-pressed','false');svg.append(g)});
+ wrap.append(svg);stage.append(wrap,nlEl('h3','visual-timeline-sub','Los pueblos que llegaron por mar'));
+ const flow=diagramEl('svg',{viewBox:'0 0 360 76',class:'visual-peoples',role:'img','aria-label':'Fenicios, Griegos, Cartagineses y Romanos, en ese orden'});
+ ['Fenicios','Griegos','Cartagineses','Romanos'].forEach((name,i)=>{const x=45+i*90;if(i<3)flow.append(diagramEl('path',{d:'M'+(x+20)+' 25H'+(x+69)+'m-5 -4 5 4-5 4',stroke:'#b98f54',fill:'none','stroke-width':1.5}));flow.append(diagramIcon(['⛵','🏛️','⚓','🛡️'][i],x-16,9,32));diagramText(flow,[name],x,59,{'text-anchor':'middle','font-size':i===2?10:12,fill:'#383728','font-weight':650})});stage.append(flow,liteLink('Mapas mentales ›',()=>liteLibraryJump('Mapa mental')));
+};
+function mapGraphLayout(root,expanded,vertical){
+ const nodes=[],edges=[];let cursor=0,maxDepth=0;
+ function visit(n,depth,branch){
+  maxDepth=Math.max(maxDepth,depth);const lines=diagramLines(n.name,vertical?23:28),w=vertical?184:218,h=Math.max(42,lines.length*18+18);
+  const rec={n,depth,branch,lines,w,h,x:0,y:0};nodes.push(rec);
+  const children=expanded.has(n)?n.children:[];
+  if(children.length){const cs=children.map((c,i)=>visit(c,depth+1,depth===0?i:branch));rec.pos=(cs[0].pos+cs.at(-1).pos)/2;for(const c of cs)edges.push({from:rec,to:c})}
+  else {const size=vertical?w:h;rec.pos=cursor+size/2;cursor+=size+16}
+  return rec
+ }
+ visit(root,0,0);
+ const levels=Array(maxDepth+1).fill(0);for(const n of nodes)levels[n.depth]=Math.max(levels[n.depth],vertical?n.h:n.w);
+ const offsets=[];let pos=10;for(const v of levels){offsets.push(pos);pos+=v+38}
+ for(const n of nodes){if(vertical){n.x=n.pos-n.w/2+8;n.y=offsets[n.depth]+(levels[n.depth]-n.h)/2}else{n.x=offsets[n.depth];n.y=n.pos-n.h/2+8}}
+ return {nodes,edges,w:Math.ceil(vertical?cursor+8:pos-28),h:Math.ceil(vertical?pos-28:cursor+8)}
+}
+nlMap=function(host,t){
+ const root=studioTree(t),expanded=new Set([root]);let vertical=false,selected=root,zoom=1,layout;
+ const outer=nlEl('div','svg-map-shell'),toolbar=nlEl('div','svg-map-tools'),frame=nlEl('div','svg-map-viewport'),svg=diagramEl('svg',{role:'group','aria-label':'Mapa mental interactivo'}),label=nlEl('span','svg-map-zoom','100%');
+ frame.tabIndex=0;frame.setAttribute('aria-label','Desplazar mapa mental');frame.append(svg);outer.append(toolbar,frame);host.replaceChildren(outer);
+ const colors=['#47775c','#ad4b35','#785b34','#6a9292'];
+ function allOpen(n){expanded.add(n);n.children.forEach(allOpen)}
+ function fit(){if(!layout)return;zoom=Math.min(1,Math.max(.15,Math.min(Math.max(1,frame.clientWidth)/layout.w,Math.max(1,frame.clientHeight)/layout.h)));size();frame.scrollTo(0,0)}
+ function size(){if(!layout)return;svg.style.width=Math.max(1,layout.w*zoom)+'px';svg.style.height=Math.max(1,layout.h*zoom)+'px';label.textContent=Math.round(zoom*100)+'%'}
+ function focusNode(rec){if(!rec)return;frame.scrollTo({left:Math.max(0,(rec.x+rec.w/2)*zoom-frame.clientWidth/2),top:Math.max(0,(rec.y+rec.h/2)*zoom-frame.clientHeight/2),behavior:'auto'})}
+ function draw(focus=false){
+  layout=mapGraphLayout(root,expanded,vertical);svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+layout.w+' '+layout.h);
+  for(const {from:a,to:b} of layout.edges){
+   let d;if(vertical){const x=a.x+a.w/2,y=a.y+a.h,u=b.x+b.w/2,v=b.y,m=(y+v)/2;d='M'+x+' '+y+'C'+x+' '+m+' '+u+' '+m+' '+u+' '+v}
+   else{const x=a.x+a.w,y=a.y+a.h/2,u=b.x,v=b.y+b.h/2,m=(x+u)/2;d='M'+x+' '+y+'C'+m+' '+y+' '+m+' '+v+' '+u+' '+v}
+   svg.append(diagramEl('path',{d,fill:'none',stroke:colors[b.branch%colors.length],'stroke-width':1.8,'stroke-opacity':.7}));
+  }
+  for(const rec of layout.nodes){
+   const {n,depth,branch,lines,w,h,x,y}=rec,col=colors[branch%colors.length],g=diagramEl('g',{transform:'translate('+x+' '+y+')',class:'svg-map-node'+(selected===n?' selected':'')+(depth===0?' root':'')});
+   g.append(diagramEl('rect',{class:'map-hit',width:w,height:h,rx:7,fill:depth===0?'#47775c':selected===n?'#e2ebcc':depth===1?'#eed7a4':'transparent'}));
+   if(depth>0)g.append(diagramEl('circle',{cx:8,cy:h/2,r:3.3,fill:col}));
+   diagramText(g,lines,depth===0?w/2:17,h/2-(lines.length-1)*9+5,{'font-size':depth===0?15:14,'font-weight':depth<2?750:550,fill:depth===0?'#fff8df':'#383728','text-anchor':depth===0?'middle':'start'},18);
+   if(n.children.length){const a=w-10,b=h/2;g.append(diagramEl('path',{d:'M'+(a-4)+' '+b+'h8'+(expanded.has(n)?'':'M'+a+' '+(b-4)+'v8'),stroke:depth===0?'#fff8df':col,'stroke-width':1.7,'stroke-linecap':'round'}));g.setAttribute('aria-expanded',String(expanded.has(n)))}
+   diagramAction(g,n.name+(n.children.length?' · '+(expanded.has(n)?'Plegar':'Desplegar'):''),()=>{selected=n;if(n.children.length){if(expanded.has(n))expanded.delete(n);else expanded.add(n)}draw(true)});svg.append(g)
+  }
+  size();if(focus)focusNode(layout.nodes.find(x=>x.n===selected))
+ }
+ function btn(text,fn,label){const b=nlBtn(text,fn);if(label)b.setAttribute('aria-label',label);return b}
+ toolbar.append(btn('−',()=>{zoom=Math.max(.15,zoom/1.2);size()},'Reducir'),label,btn('+',()=>{zoom=Math.min(2.5,zoom*1.2);size()},'Ampliar'),btn('Ajustar',fit),btn('Girar',()=>{vertical=!vertical;draw();fit()},'Cambiar orientación'),btn('Expandir',()=>{allOpen(root);draw();fit()}),btn('Plegar',()=>{expanded.clear();expanded.add(root);selected=root;draw();fit()}));
+ draw();requestAnimationFrame(()=>{if(!frame.isConnected)return;if(isPhone()){zoom=Math.min(1,Math.max(.65,frame.clientWidth/layout.w));size();focusNode(layout.nodes[0])}else fit()});
+};
 
 go('Inicio');nlLoadLocal();
 </script></body></html>
