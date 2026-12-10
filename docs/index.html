@@ -327,6 +327,48 @@ html[data-layout="phone"] .mobile-library-category .ui-svg-icon,html[data-layout
 .nl-dialog.comic-immersive[data-immersive-type="Infografía"] img.nl-fullimage{width:100%;height:100%;object-fit:contain;max-height:none!important;max-width:none!important;margin:0!important}
 .nl-dialog.comic-immersive[data-immersive-type="Vídeo"] video.media-player{width:100%;height:100%;max-width:none!important;max-height:none!important;object-fit:contain;background:#191713}
 .nl-dialog.comic-immersive:not(.comic-chrome-visible) .immersive-viewport>.nl-dialogtop{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+</style><style id="all-resource-fullscreen">
+/* Full-screen resource mode for all mobile study materials. */
+html[data-layout="phone"] .nl-dialog.immersive-study[open],html[data-layout="phone"] .nl-dialog.immersive-study .immersive-viewport{background:#fff2ce!important;color:#383728}
+html[data-layout="phone"] .nl-dialog.immersive-study .immersive-viewport{display:flex;flex-direction:column;overflow:hidden}
+html[data-layout="phone"] .nl-dialog.immersive-study .immersive-viewport>.nl-dialogtop{position:relative;inset:auto;flex:none;box-sizing:border-box;width:100%;margin:0;padding:max(2px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) 2px max(4px,env(safe-area-inset-left));background:#fff2ce!important;color:#383728!important;min-height:44px}
+html[data-layout="phone"] .nl-dialog.immersive-study .lite-modal-title,html[data-layout="phone"] .nl-dialog.immersive-study .lite-modal-menu summary,html[data-layout="phone"] .nl-dialog.immersive-study .lite-close{color:#383728!important}
+html[data-layout="phone"] .nl-dialog.immersive-study .immersive-viewport>.nl-content{position:relative;inset:auto!important;flex:1 1 0;min-height:0;min-width:0;width:100%!important;height:auto!important;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;overflow:auto;overscroll-behavior:contain;padding:0!important;margin:0!important}
+html[data-layout="phone"] .nl-dialog.immersive-study .nl-content>div{max-width:none;min-width:0}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .nl-content>div{flex:1;display:flex;flex-direction:column;min-height:0;padding:0}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .studio-toolbar,html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .studio-cardprogress{margin:2px 6px;gap:4px;flex:none}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .studio-toolbar button{min-height:38px;padding:4px 6px;font-size:12px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .studio-flashcard{flex:1 0 120px;width:100%;height:auto;min-height:120px;max-height:none;box-sizing:border-box;margin:0!important;padding:clamp(8px,2vw,18px)!important;border:0!important;border-radius:0!important;justify-content:center;gap:clamp(5px,2vh,18px)}
+html[data-layout="phone"] .nl-dialog.immersive-study .studio-flashtext{font-size:clamp(18px,4.6vmin,30px);overflow-wrap:anywhere;line-height:1.35}
+html[data-layout="phone"] .nl-dialog.immersive-study .studio-cardnav,html[data-layout="phone"] .nl-dialog.immersive-study .studio-rating{flex:none;margin:3px 4px;gap:4px}
+html[data-layout="phone"] .nl-dialog.immersive-study .studio-rating{padding-bottom:env(safe-area-inset-bottom)}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] .nl-content>div{flex:1;display:flex;flex-direction:column;padding:4px;box-sizing:border-box;min-height:min-content}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] h3{margin:5px 0;font-size:clamp(18px,4.5vmin,23px)}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] .choices{margin:4px 0;gap:4px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] .choices button{min-height:44px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] .nl-content>div>button.primary:last-child{margin-top:auto;flex:none}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .nl-content>p:first-child{display:none}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .studio-toolbar{margin:2px 4px;gap:4px;flex:none}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .studio-tree-viewport{flex:1;min-height:0;height:auto!important;max-height:none!important;width:100%;box-sizing:border-box;border:0;border-radius:0;margin:0;padding:4px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .studio-mapdetail{margin:0;padding:3px 6px;flex:none}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Informe"] .nl-content{padding:0 6px!important}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Informe"] .nl-reportsection{margin:4px 0;padding:5px 2px;border-radius:0}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Podcast"] .nl-content{justify-content:center}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Podcast"] audio{width:100%;max-width:none;min-height:54px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Podcast"] .nl-content>p{padding:4px}
+@media(max-height:500px) and (orientation:landscape){
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Tarjetas"] .studio-flashcard{min-height:100px;gap:4px}
+html[data-layout="phone"] .nl-dialog.immersive-study .studio-cardnav button,html[data-layout="phone"] .nl-dialog.immersive-study .studio-rating button{min-height:40px}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Cuestionario"] .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-layout="phone"] .nl-dialog.immersive-study[data-immersive-type="Mapa mental"] .studio-mapdetail p{display:none}
+}
+</style><style id="built-in-focus">
+html[data-layout="phone"] .study-focus-toggle{float:right;min-width:44px;min-height:44px;padding:0!important;border:0!important;background:transparent!important;font-size:23px}
+html[data-layout="phone"] body.study-focus .notebook>header,html[data-layout="phone"] body.study-focus .mobile-dock{display:none}
+html[data-layout="phone"] body.study-focus #stage,html[data-layout="phone"] #stage:fullscreen{position:fixed;inset:0;z-index:40;width:100dvw;height:100dvh;max-width:none;max-height:none;padding:4px;box-sizing:border-box;background:#fff2ce;overflow:auto;color:#383728}
+html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage{display:flex;flex-direction:column;gap:4px}
+html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage .study-focus-toggle{align-self:flex-end}
+html[data-layout="phone"] body.study-focus[data-view="Tarjetas"] #stage .studio-flashcard{flex:1 0 120px;width:100%;border:0!important;border-radius:0!important;min-height:120px;max-height:none}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -1070,8 +1112,9 @@ const openBeforeImmersive=nlOpen;
 nlOpen=function(r){
  immersiveDispose();
  openBeforeImmersive(r);
- if(!nlDialog?.open||!(r.type==='Cómic'||(isPhone()&&['Presentación','Infografía','Vídeo'].includes(r.type))))return;
- const dialog=nlDialog;
+ if(!nlDialog?.open||!(r.type==='Cómic'||isPhone()))return;
+ const dialog=nlDialog;const interactive=['Tarjetas','Cuestionario','Mapa mental','Informe','Podcast'].includes(r.type);
+ dialog.classList.toggle('immersive-study',interactive);
  dialog.classList.add('comic-immersive','comic-chrome-visible');dialog.dataset.immersiveType=r.type;
  const controller=new AbortController(),signal=controller.signal;
  let timer=null,down=null,disposed=false,ready=r.type!=='Cómic',keyboardMode=false;
@@ -1083,7 +1126,7 @@ nlOpen=function(r){
  // On wide screens retain the existing actions in the overflow menu as well.
  if(top&&!top.querySelector('.lite-modal-menu')){
   const close=top.querySelector('button')||nlBtn('×',()=>dialog.close());
-  close.textContent='×';close.setAttribute('aria-label','Cerrar cómic');close.classList.add('lite-close');
+  close.textContent='×';close.setAttribute('aria-label','Cerrar visor');close.classList.add('lite-close');
   const label=nlEl('strong','lite-modal-title',r.title),more=nlEl('details','lite-modal-menu'),summary=nlEl('summary','','⋯'),menu=nlEl('div','lite-menu-content');
   summary.setAttribute('aria-label','Más opciones');if(actions)while(actions.firstChild)menu.append(actions.firstChild);more.append(summary,menu);top.replaceChildren(close,label,more);
  }
@@ -1094,10 +1137,10 @@ nlOpen=function(r){
  const nativeFull=()=>{try{if(viewport.requestFullscreen&&!document.fullscreenElement){const p=viewport.requestFullscreen();if(p?.catch)p.catch(()=>{})}}catch{}};
  const hide=()=>{
   clearTimeout(timer);
-  if(disposed||!ready||menu?.open||keyboardMode)return;
+  if(disposed||!ready||menu?.open||keyboardMode||interactive)return;
   dialog.classList.remove('comic-chrome-visible');
  };
- const schedule=()=>{clearTimeout(timer);if(ready&&!menu?.open&&!keyboardMode)timer=setTimeout(hide,3000)};
+ const schedule=()=>{clearTimeout(timer);if(ready&&!interactive&&!menu?.open&&!keyboardMode)timer=setTimeout(hide,3000)};
  const show=()=>{if(disposed)return;dialog.classList.add('comic-chrome-visible');schedule()};
  const observer=new MutationObserver(()=>{
   if(!ready&&(dialog.querySelector('.paper-reader-counter')?.textContent.trim()||dialog.querySelector('.book-counter')?.textContent.trim())){
@@ -1108,7 +1151,7 @@ nlOpen=function(r){
  if(ready||dialog.querySelector('.paper-reader-counter')?.textContent.trim()){ready=true;show()}
  dialog.addEventListener('pointerdown',e=>{
   keyboardMode=false;
-  if(e.target.closest('.nl-dialogtop,.paper-reader-controls,.book-toolbar,.book-bottom,.nl-controls,video')){show();down=null;return}
+  if(e.target.closest('.nl-dialogtop,.paper-reader-controls,.book-toolbar,.book-bottom,.nl-controls,video,audio,button,input,textarea,select,summary,.studio-tree-viewport')){show();down=null;return}
   down={id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now()};
  },{signal,capture:true,passive:true});
  dialog.addEventListener('pointerup',e=>{
@@ -1127,7 +1170,7 @@ nlOpen=function(r){
  menu?.addEventListener('toggle',()=>{if(menu.open)show();else schedule()},{signal});
  dialog.addEventListener('focusin',e=>{if(keyboardMode&&e.target.matches(':focus-visible'))show()},{signal});
  function dispose(){
-  if(disposed)return;disposed=true;clearTimeout(timer);observer.disconnect();controller.abort();dialog.classList.remove('comic-immersive','comic-chrome-visible');delete dialog.dataset.immersiveType;
+  if(disposed)return;disposed=true;clearTimeout(timer);observer.disconnect();controller.abort();dialog.classList.remove('comic-immersive','comic-chrome-visible','immersive-study');delete dialog.dataset.immersiveType;
   if(document.fullscreenElement===viewport)try{document.exitFullscreen()?.catch(()=>{})}catch{}
  }
  immersiveDispose=dispose;
@@ -1192,6 +1235,23 @@ function replaceUiGlyphs(root){if(!root||root.nodeType!==1||root.closest('svg,ca
 }
 const iconObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){replaceUiGlyphs(r.target.parentElement);continue}for(const n of r.addedNodes)if(n.nodeType===1)replaceUiGlyphs(n);else if(n.nodeType===3)replaceUiGlyphs(n.parentElement)}});
 replaceUiGlyphs(document.body);iconObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+
+
+/* Built-in cards and practice: optional edge-to-edge focus mode, same DOM and state. */
+let studyFocus=false;
+function exitStudyFocus(){studyFocus=false;document.body.classList.remove('study-focus');if(document.fullscreenElement===stage)document.exitFullscreen()?.catch(()=>{});}
+function openStudyFocus(){studyFocus=true;document.body.classList.add('study-focus');try{stage.requestFullscreen?.()?.catch(()=>{})}catch{}}
+function mountStudyFocus(){
+ if(!isPhone())return;
+ const view=document.body.dataset.view;
+ if(!['Tarjetas','Practicar','Examen'].includes(view))return;
+ if(stage.querySelector('.study-focus-toggle'))return;
+ const b=nlBtn('⛶',()=>{if(studyFocus)exitStudyFocus();else openStudyFocus();b.textContent=studyFocus?'×':'⛶';b.setAttribute('aria-label',studyFocus?'Salir de pantalla completa':'Pantalla completa')});
+ b.className='study-focus-toggle';b.textContent=studyFocus?'×':'⛶';b.setAttribute('aria-label',studyFocus?'Salir de pantalla completa':'Pantalla completa');stage.prepend(b)
+}
+const focusStageObserver=new MutationObserver(()=>mountStudyFocus());focusStageObserver.observe(stage,{childList:true});
+const goBeforeFocus=go;go=function(v){if(studyFocus)exitStudyFocus();goBeforeFocus(v);mountStudyFocus()};
+document.addEventListener('fullscreenchange',()=>{if(studyFocus&&!document.fullscreenElement){exitStudyFocus();const b=stage.querySelector('.study-focus-toggle');if(b){b.textContent='⛶';b.setAttribute('aria-label','Pantalla completa')}}});
 
 go('Inicio');nlLoadLocal();
 </script></body></html>
