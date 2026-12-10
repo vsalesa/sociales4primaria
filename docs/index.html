@@ -190,6 +190,28 @@ html[data-layout="phone"] .studio-flashcard{box-shadow:none;border-width:1px!imp
 html[data-layout="phone"] .studio-mapdetail{border:0;background:transparent;padding:2px}
 html[data-layout="phone"] .nl-dialog .game-feedback{border-width:1px;padding:7px}
 @media(max-width:350px){.lite-facts{grid-template-columns:1fr}}
+</style><style id="comic-immersive-theme">
+/* Fullscreen comic, unobstructed page with fading overlay controls. */
+.nl-dialog.comic-immersive[open]{position:fixed;inset:0;box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0!important;border:0;border-radius:0!important;background:#191713!important;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;color:#fff4db}
+.nl-dialog.comic-immersive:fullscreen{width:100%;height:100%;max-width:none;max-height:none}
+.nl-dialog.comic-immersive .immersive-redundant{display:none!important}
+.nl-dialog.comic-immersive>.nl-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;width:100%;height:100%;padding:0!important;margin:0!important}
+.nl-dialog.comic-immersive .real-paper-reader{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;min-height:0;padding:0!important;border:0;background:transparent;overflow:hidden;border-radius:0}
+.nl-dialog.comic-immersive .paper-reader-frame{background:transparent;border-radius:0;flex:none;margin:0 auto}
+.nl-dialog.comic-immersive .paper-reader-top,.nl-dialog.comic-immersive .paper-reader-hint,.nl-dialog.comic-immersive .paper-reader-range{display:none!important}
+.nl-dialog.comic-immersive>.nl-dialogtop,.nl-dialog.comic-immersive .paper-reader-controls{position:absolute;z-index:20;left:0;right:0;display:flex;align-items:center;gap:8px;margin:0;border:0;background:#191713b8;color:#fff4db;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s}
+.nl-dialog.comic-immersive>.nl-dialogtop{top:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));min-height:44px}
+.nl-dialog.comic-immersive .paper-reader-controls{bottom:0;padding:4px max(10px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));justify-content:space-between}
+.nl-dialog.comic-immersive.comic-chrome-visible>.nl-dialogtop,.nl-dialog.comic-immersive.comic-chrome-visible .paper-reader-controls{opacity:1;visibility:visible;pointer-events:auto}
+.nl-dialog.comic-immersive>.nl-dialogtop .lite-close,.nl-dialog.comic-immersive .paper-reader-controls button{color:#fff4db!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:26px;min-height:44px;min-width:44px;flex:0 0 52px}
+.nl-dialog.comic-immersive .paper-reader-counter,.nl-dialog.comic-immersive .lite-modal-title{color:#fff4db}
+.nl-dialog.comic-immersive .lite-modal-menu summary{color:#fff4db;min-width:44px}
+.nl-dialog.comic-immersive .lite-menu-content{color:#383728}
+.nl-dialog.comic-immersive .paper-reader-status{color:#fff4db;position:absolute;top:50%;left:0;right:0;transform:translateY(-50%)}
+.nl-dialog.comic-immersive .book-reader{width:100%;max-height:100%;overflow:auto}
+.nl-dialog.comic-immersive:has(.book-reader)>.nl-dialogtop{opacity:1;visibility:visible;pointer-events:auto}
+.nl-dialog.comic-immersive:has(.book-reader)>.nl-content{inset:48px 0 0;height:auto}
+@media(prefers-reduced-motion:reduce){.nl-dialog.comic-immersive>.nl-dialogtop,.nl-dialog.comic-immersive .paper-reader-controls{transition:none}}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -737,7 +759,7 @@ nlPdf=async function(host,src,token){
  frame.append(book);controls.append(prev,counter,next,range);
  shell.append(top,nlEl('p','paper-reader-hint','Arrastra una esquina de la hoja hacia el otro lado o pulsa «Pasar hoja».',),message,frame,controls);
  host.replaceChildren(shell);
- if(document.documentElement.dataset.layout==='phone'){prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Pasar hoja');const menu=host.closest('dialog')?.querySelector('.lite-menu-content');if(menu)menu.append(normal);else queueMicrotask(()=>{const m=host.closest('dialog')?.querySelector('.lite-menu-content');if(m)m.append(normal)});}
+ prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Pasar hoja');queueMicrotask(()=>{const m=host.closest('dialog')?.querySelector('.lite-menu-content');if(m)m.append(normal)});
  const valid=()=>!dead&&token===nlGeneration&&host.isConnected;
  function cleanup(){if(dead)return;dead=true;epoch++;try{activeRender?.cancel()}catch{}try{flip?.destroy()}catch{}try{task?.destroy()?.catch(()=>{})}catch{}resizeObserver?.disconnect();if(keyboard)document.removeEventListener('keydown',keyboard);for(const u of urls)URL.revokeObjectURL(u);urls=[]}
  function fallback(){if(!valid())return;cleanup();host.replaceChildren();standardPdfReader(host,src,token)}
@@ -766,8 +788,8 @@ nlPdf=async function(host,src,token){
   }
   canvas.width=canvas.height=1;
   if(!valid())return;range.max=String(total);range.disabled=false;
-  const width=Math.max(180,Math.floor(frame.clientWidth||300)),phone=document.documentElement.dataset.layout==='phone';
-  const maxHeight=Math.max(180,Math.floor(phone ? innerHeight-112 : innerHeight*.70)),singleWidth=Math.max(120,Math.floor(Math.min(width, maxHeight/ratio,650))),pageWidth=Math.max(100,phone?singleWidth:Math.min(Math.floor(width/2),singleWidth)),pageHeight=Math.max(100,Math.round(pageWidth*ratio));
+  const immersive=host.closest('dialog')?.classList.contains('comic-immersive'),dialog=host.closest('dialog'),phone=document.documentElement.dataset.layout==='phone';
+  const width=Math.max(120,Math.floor(immersive?(dialog.clientWidth||innerWidth):(frame.clientWidth||300))),maxHeight=Math.max(120,Math.floor(immersive?(dialog.clientHeight||innerHeight):phone?innerHeight-112:innerHeight*.70)),singleWidth=Math.max(100,Math.floor(Math.min(width,maxHeight/ratio,immersive?width:650))),pageWidth=Math.max(100,phone?singleWidth:Math.min(Math.floor(width/2),singleWidth)),pageHeight=Math.max(100,Math.round(pageWidth*ratio));
   // StPageFlip switches to a single page when container width is less than 2*minWidth.
   // Keep the mobile book bounded to one page and let the desktop use two.
   frame.style.height=pageHeight+'px';frame.style.width='100%';
@@ -848,6 +870,77 @@ nlOpen=function(r){
   const head=nlEl('strong','lite-modal-title',r.title);const more=nlEl('details','lite-modal-menu');more.append(nlEl('summary','','⋯'));more.firstElementChild.setAttribute('aria-label','Más opciones');const menu=nlEl('div','lite-menu-content');if(actions){while(actions.firstChild)menu.append(actions.firstChild)}more.append(menu);
   top.replaceChildren(close||nlBtn('×',()=>nlDialog.close()),head,more);title.hidden=true;if(actions)actions.hidden=true;
  }
+};
+
+
+/* Immersive comic reading. Controls overlay the page instead of consuming space. */
+let immersiveDispose=()=>{};
+const openBeforeImmersive=nlOpen;
+nlOpen=function(r){
+ immersiveDispose();
+ openBeforeImmersive(r);
+ if(!nlDialog?.open||r.type!=='Cómic')return;
+ const dialog=nlDialog;
+ dialog.classList.add('comic-immersive','comic-chrome-visible');
+ const controller=new AbortController(),signal=controller.signal;
+ let timer=null,down=null,disposed=false,ready=false,keyboardMode=false;
+ const top=dialog.querySelector('.nl-dialogtop');
+ const title=dialog.querySelector(':scope > h2');
+ const actions=dialog.querySelector(':scope > .row');
+ if(title)title.classList.add('immersive-redundant');
+ if(actions)actions.classList.add('immersive-redundant');
+ // On wide screens retain the existing actions in the overflow menu as well.
+ if(top&&!top.querySelector('.lite-modal-menu')){
+  const close=top.querySelector('button')||nlBtn('×',()=>dialog.close());
+  close.textContent='×';close.setAttribute('aria-label','Cerrar cómic');close.classList.add('lite-close');
+  const label=nlEl('strong','lite-modal-title',r.title),more=nlEl('details','lite-modal-menu'),summary=nlEl('summary','','⋯'),menu=nlEl('div','lite-menu-content');
+  summary.setAttribute('aria-label','Más opciones');if(actions)while(actions.firstChild)menu.append(actions.firstChild);more.append(summary,menu);top.replaceChildren(close,label,more);
+ }
+ const menu=dialog.querySelector('.lite-modal-menu');
+ // The native fullscreen call must occur in the original click gesture.
+ // A fixed 100dvh dialog is the fallback on browsers that reject Fullscreen API.
+ const nativeFull=()=>{try{if(dialog.requestFullscreen&&!document.fullscreenElement){const p=dialog.requestFullscreen();if(p?.catch)p.catch(()=>{})}}catch{}};
+ const hide=()=>{
+  clearTimeout(timer);
+  if(disposed||!ready||menu?.open||keyboardMode||dialog.querySelector('.lite-menu-content :focus-visible'))return;
+  dialog.classList.remove('comic-chrome-visible');
+ };
+ const schedule=()=>{clearTimeout(timer);if(ready&&!menu?.open&&!keyboardMode)timer=setTimeout(hide,3000)};
+ const show=()=>{if(disposed)return;dialog.classList.add('comic-chrome-visible');schedule()};
+ const observer=new MutationObserver(()=>{
+  if(!ready&&dialog.querySelector('.paper-reader-counter')?.textContent.trim()){
+   ready=true;show();
+  }
+ });
+ observer.observe(dialog,{childList:true,subtree:true,characterData:true});
+ if(dialog.querySelector('.paper-reader-counter')?.textContent.trim()){ready=true;show()}
+ dialog.addEventListener('pointerdown',e=>{
+  keyboardMode=false;
+  if(e.target.closest('.nl-dialogtop,.paper-reader-controls,.book-toolbar,.book-bottom')){show();down=null;return}
+  down={id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now()};
+ },{signal,capture:true,passive:true});
+ dialog.addEventListener('pointerup',e=>{
+  if(!down||down.id!==e.pointerId)return;const d=down;down=null;
+  const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);
+  if(dx>12||dy>12||performance.now()-d.at>650)return;
+  // Central tap toggles the interface; corner taps remain page-turn gestures.
+  const rect=dialog.querySelector('.paper-reader-frame')?.getBoundingClientRect();
+  const inside=rect&&e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;
+  const corner=inside&&(e.clientX<rect.left+rect.width*.19||e.clientX>rect.right-rect.width*.19);
+  if(corner){if(dialog.classList.contains('comic-chrome-visible'))schedule();return}
+  if(dialog.classList.contains('comic-chrome-visible')&&ready)hide();else show();
+ },{signal,capture:true,passive:true});
+ dialog.addEventListener('pointercancel',()=>{down=null},{signal,capture:true});
+ dialog.addEventListener('keydown',e=>{if(e.key==='Tab'){keyboardMode=true;show()}else if(e.key==='Escape'){if(menu?.open){menu.open=false;e.preventDefault();show()}else dialog.close()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(dialog.classList.contains('comic-chrome-visible'))schedule()}},{signal});
+ menu?.addEventListener('toggle',()=>{if(menu.open)show();else schedule()},{signal});
+ dialog.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){keyboardMode=true;show()}},{signal});
+ function dispose(){
+  if(disposed)return;disposed=true;clearTimeout(timer);observer.disconnect();controller.abort();dialog.classList.remove('comic-immersive','comic-chrome-visible');
+  if(document.fullscreenElement===dialog)try{document.exitFullscreen()?.catch(()=>{})}catch{}
+ }
+ immersiveDispose=dispose;
+ dialog.addEventListener('close',dispose,{once:true,signal});
+ nativeFull();
 };
 
 go('Inicio');nlLoadLocal();
