@@ -150,6 +150,46 @@ html[data-layout="phone"] .real-paper-reader{padding:3px;border:0;border-radius:
 html[data-layout="phone"] .paper-reader-top button{font-size:12px;padding:5px}
 html[data-layout="phone"] .paper-reader-controls{position:sticky;bottom:0;background:#e8d0a6;padding:4px 0;z-index:5}
 html[data-layout="phone"] .paper-reader-controls button{font-size:14px;padding:5px}
+</style><style id="mobile-lite">
+/* Mobile lite: a single content surface, no nested decorative frames. */
+html[data-layout="phone"] header,html[data-layout="phone"] body:not([data-view="Inicio"]) header{padding:7px 10px 6px;background:#fff2ce;border-bottom:1px solid #d5b883}
+html[data-layout="phone"] .hero h1,html[data-layout="phone"] body:not([data-view="Inicio"]) header .hero h1{font-size:21px;letter-spacing:-.03em}
+html[data-layout="phone"] #stage{padding:6px 8px 8px}
+html[data-layout="phone"] .lite-title{font-size:23px;margin:5px 0 9px}
+html[data-layout="phone"] footer{font-size:0;line-height:0;border:0;padding:0 0 calc(64px + env(safe-area-inset-bottom))}
+html[data-layout="phone"] .progress-card{display:flex;padding:5px 0;margin:4px 0 9px;border:0;background:transparent;gap:4px;font-size:13px}
+html[data-layout="phone"] .progress-card strong{font:800 16px system-ui}
+html[data-layout="phone"] .progress-card .meter{height:5px}
+html[data-layout="phone"] .lite-diggrid{gap:7px}
+html[data-layout="phone"] .lite-diggrid .dig{border:1px solid #d3b480;box-shadow:none;background:#fff8df;border-radius:6px!important;padding:4px;gap:3px}
+html[data-layout="phone"] .lite-diggrid .art{max-height:105px;border-radius:4px}
+.lite-mission-picker{width:100%;min-height:44px;background:#fff8df;color:#383728;border:1px solid #c8a772;padding:5px 8px;font:700 16px system-ui;border-radius:6px}
+.lite-mission-art{margin:6px 0}.lite-mission-art .art{max-height:125px;width:100%;object-fit:contain}
+.lite-mission-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0;font-size:17px}.lite-mission-meta small{color:#785b34;white-space:nowrap;font-size:12px}
+.lite-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.lite-fact{display:flex;gap:5px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #ddc69b;font-size:14px;min-width:0}.lite-fact-icon{font-size:22px;flex:none}.lite-fact strong{font-size:14px}.lite-fact p{margin:2px 0!important;line-height:1.35}
+.lite-disclosure{padding:8px 0;border-bottom:1px solid #d5b883}.lite-disclosure summary{font-weight:750;cursor:pointer;min-height:28px}.lite-disclosure p{font-size:15px}
+.lite-actions,.lite-inline,.lite-card-nav{display:flex;align-items:center;gap:6px;margin:8px 0}.lite-actions>*{flex:1;min-width:0}.lite-actions button,.lite-card-nav button{min-height:45px;padding:5px 8px;font-size:14px}.lite-inline{justify-content:space-between}.lite-inline .lite-link{width:auto;border:0!important;padding:5px}.lite-card-nav{justify-content:space-between}.lite-card-nav button{min-width:56px}.lite-card-nav button:nth-child(2){flex:1}.lite-full{width:100%}
+.lite-link{width:100%;display:block;background:transparent!important;border:0!important;border-bottom:1px solid #d5b883!important;text-align:left;box-shadow:none!important;border-radius:0!important;min-height:44px;padding:7px 3px;font-size:15px}
+.lite-resource-list{display:flex;flex-direction:column;gap:0}.lite-resource{display:flex;align-items:center;gap:9px;min-height:57px;width:100%;text-align:left;padding:7px 2px;background:transparent!important;border:0!important;border-bottom:1px solid #dec69a!important;border-radius:0!important;box-shadow:none!important}.lite-resource strong{flex:1;min-width:0;font:700 15px/1.3 system-ui}.lite-resource small{font-size:12px;white-space:nowrap;color:#785b34}.lite-resource-icon{font-size:23px;flex:none}.lite-thumb{width:50px;height:40px;object-fit:contain}.lite-chevron{font-size:24px;color:#785b34;flex:none}
+.lite-library-group{border-bottom:1px solid #d5b883}.lite-library-group>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 2px;min-height:48px;cursor:pointer}.lite-library-group>summary::-webkit-details-marker{display:none}.lite-library-group>summary strong{flex:1;font-size:16px}.lite-library-group>summary small{font-size:13px;color:#785b34}.lite-library-group[open]>summary .lite-chevron{transform:rotate(90deg)}.lite-library-group .lite-resource-list{padding:0 0 5px 6px}.lite-library-group .studio-media-card{margin:4px 0!important;border-radius:5px!important}.lite-library-group .studio-audio-art{display:none}.lite-library-group .studio-speed{display:none}
+html[data-layout="phone"] #stage .question{margin:4px 0;padding:0;border:0;background:transparent}html[data-layout="phone"] #stage .question h3{margin:5px 0 9px}html[data-layout="phone"] #stage .section-kicker{font-size:11px}
+html[data-layout="phone"] .nl-dialogtop{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:4px 3px;min-height:48px}
+.lite-modal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:750 15px/1.3 system-ui}
+.lite-close{flex:none;width:38px;min-height:40px;font-size:25px;padding:0!important;border:0!important;background:transparent!important}
+.lite-modal-menu{position:relative;flex:none}.lite-modal-menu summary{cursor:pointer;list-style:none;font-size:25px;width:40px;text-align:center;line-height:40px}.lite-modal-menu summary::-webkit-details-marker{display:none}.lite-menu-content{position:absolute;right:0;top:43px;z-index:25;background:#fff8df;border:1px solid #c8a772;min-width:170px;padding:5px 9px;box-shadow:0 3px 10px #0002}.lite-menu-content a,.lite-menu-content button{display:block;width:100%;font-size:14px;padding:8px 2px;text-align:left}
+html[data-layout="phone"] .nl-dialog[data-resource-type="Cómic"]{display:flex;flex-direction:column;background:#fff2ce;padding:0}
+html[data-layout="phone"] .nl-dialog[data-resource-type="Cómic"]:not([open]){display:none}
+html[data-layout="phone"] .nl-dialog[data-resource-type="Cómic"] .nl-content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+html[data-layout="phone"] .real-paper-reader{display:flex;flex-direction:column;justify-content:center;flex:1;padding:0;background:transparent;border:0;min-height:0}
+html[data-layout="phone"] .paper-reader-frame{border-radius:0;background:transparent;margin:auto 0;flex:none}
+html[data-layout="phone"] .paper-reader-top,html[data-layout="phone"] .paper-reader-hint,html[data-layout="phone"] .paper-reader-range{display:none}
+html[data-layout="phone"] .paper-reader-controls{position:static;background:transparent;padding:3px 5px max(5px,env(safe-area-inset-bottom));gap:8px;margin:0}
+html[data-layout="phone"] .paper-reader-controls button{flex:0 0 54px;font-size:23px;border:0!important;box-shadow:none!important;background:transparent!important;color:#47775c!important}
+html[data-layout="phone"] .paper-reader-counter{font-size:14px;color:#785b34}
+html[data-layout="phone"] .studio-flashcard{box-shadow:none;border-width:1px!important}
+html[data-layout="phone"] .studio-mapdetail{border:0;background:transparent;padding:2px}
+html[data-layout="phone"] .nl-dialog .game-feedback{border-width:1px;padding:7px}
+@media(max-width:350px){.lite-facts{grid-template-columns:1fr}}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -697,6 +737,7 @@ nlPdf=async function(host,src,token){
  frame.append(book);controls.append(prev,counter,next,range);
  shell.append(top,nlEl('p','paper-reader-hint','Arrastra una esquina de la hoja hacia el otro lado o pulsa «Pasar hoja».',),message,frame,controls);
  host.replaceChildren(shell);
+ if(document.documentElement.dataset.layout==='phone'){prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Pasar hoja');const menu=host.closest('dialog')?.querySelector('.lite-menu-content');if(menu)menu.append(normal);else queueMicrotask(()=>{const m=host.closest('dialog')?.querySelector('.lite-menu-content');if(m)m.append(normal)});}
  const valid=()=>!dead&&token===nlGeneration&&host.isConnected;
  function cleanup(){if(dead)return;dead=true;epoch++;try{activeRender?.cancel()}catch{}try{flip?.destroy()}catch{}try{task?.destroy()?.catch(()=>{})}catch{}resizeObserver?.disconnect();if(keyboard)document.removeEventListener('keydown',keyboard);for(const u of urls)URL.revokeObjectURL(u);urls=[]}
  function fallback(){if(!valid())return;cleanup();host.replaceChildren();standardPdfReader(host,src,token)}
@@ -726,7 +767,7 @@ nlPdf=async function(host,src,token){
   canvas.width=canvas.height=1;
   if(!valid())return;range.max=String(total);range.disabled=false;
   const width=Math.max(180,Math.floor(frame.clientWidth||300)),phone=document.documentElement.dataset.layout==='phone';
-  const maxHeight=Math.max(180,Math.floor(innerHeight*(phone ? .65 : .70))),singleWidth=Math.max(120,Math.floor(Math.min(width, maxHeight/ratio,650))),pageWidth=Math.max(100,phone?singleWidth:Math.min(Math.floor(width/2),singleWidth)),pageHeight=Math.max(100,Math.round(pageWidth*ratio));
+  const maxHeight=Math.max(180,Math.floor(phone ? innerHeight-112 : innerHeight*.70)),singleWidth=Math.max(120,Math.floor(Math.min(width, maxHeight/ratio,650))),pageWidth=Math.max(100,phone?singleWidth:Math.min(Math.floor(width/2),singleWidth)),pageHeight=Math.max(100,Math.round(pageWidth*ratio));
   // StPageFlip switches to a single page when container width is less than 2*minWidth.
   // Keep the mobile book bounded to one page and let the desktop use two.
   frame.style.height=pageHeight+'px';frame.style.width='100%';
@@ -738,6 +779,75 @@ nlPdf=async function(host,src,token){
   document.addEventListener('keydown',keyboard);
   message.textContent='';message.hidden=true;sync();
  }catch(e){if(!valid())return;message.textContent='No se ha podido iniciar el libro interactivo. Se abrirá el lector normal.';fallback()}
+};
+
+
+/* Mobile lite: content first, secondary actions progressively disclosed. */
+const isPhone=()=>document.documentElement.dataset.layout==='phone';
+const liteLink=(label,fn)=>{const b=nlBtn(label,fn);b.className='lite-link';return b};
+function liteTitle(title){stage.append(nlEl('h2','lite-title',title))}
+function liteLibraryJump(type){liteSelectedType=type;go('NotebookLM')}
+let liteSelectedType=null;
+const desktopHome=home;
+home=function(){
+ if(!isPhone())return desktopHome();
+ stage.innerHTML='<h2 class="lite-title">Elige una misión</h2>'+meter()+'<div class="diggrid lite-diggrid">'+UNITS.map((u,i)=>'<button class="dig '+(count(i)===8?'done':'')+'" onclick="unit='+i+';go(\'Yacimientos\')">'+art(i)+'<b>'+u.title+'</b><small>'+count(i)+'/8 pistas</small></button>').join('')+'</div>';
+};
+const desktopMission=mission;
+mission=function(){
+ if(!isPhone())return desktopMission();
+ const u=UNITS[unit];stage.replaceChildren();
+ const picker=nlEl('select','lite-mission-picker');picker.setAttribute('aria-label','Seleccionar misión');UNITS.forEach((v,i)=>{const o=nlEl('option','',(i+1)+' · '+v.title);o.value=String(i);picker.append(o)});picker.value=String(unit);picker.onchange=()=>{unit=Number(picker.value);mission();window.scrollTo(0,0)};stage.append(picker);
+ const image=nlEl('div','lite-mission-art');image.innerHTML=art(unit);stage.append(image);
+ const meta=nlEl('div','lite-mission-meta');meta.append(nlEl('strong','',u.title),nlEl('small','',count(unit)+'/8 pistas'));stage.append(meta);
+ const grid=nlEl('div','lite-facts');for(const c of clues[unit]){const row=nlEl('div','lite-fact');row.append(nlEl('span','lite-fact-icon',c[0]));const text=nlEl('div');text.append(nlEl('strong','',c[1]),nlEl('p','',c[2]));row.append(text);grid.append(row)}stage.append(grid);
+ const read=nlEl('details','lite-disclosure');read.append(nlEl('summary','','Leer el informe completo'),nlEl('p','',u.summary));stage.append(read);
+ const row=nlEl('div','lite-actions');const exercise=nlBtn('Resolver 8 preguntas',()=>{exam=false;launch(unit)});exercise.className='primary';row.append(exercise,nlBtn('Tarjetas',()=>{deck=all.filter(q=>q.unit===unit);pos=0;flip=false;go('Tarjetas')}));stage.append(row);
+ const i=unit,extra=nlEl('details','lite-disclosure');extra.append(nlEl('summary','','Material de esta misión'));const list=nlEl('div','lite-resource-list');extra.append(list);stage.append(extra);let loaded=false;extra.addEventListener('toggle',async()=>{if(!extra.open||loaded)return;loaded=true;try{const m=await nlManifest();if(!extra.isConnected)return;for(const r of m.resources.filter(r=>nlTopics[i].some(k=>r.path?.endsWith(k)||r.title===k)))list.append(liteResource(r));}catch{list.textContent='No se pudo cargar.'}});
+ const navRow=nlEl('div','lite-actions');const prev=nlBtn('‹ Anterior',()=>{unit--;mission();window.scrollTo(0,0)}),next=nlBtn('Siguiente ›',()=>{unit++;mission();window.scrollTo(0,0)});prev.disabled=unit===0;next.disabled=unit===UNITS.length-1;navRow.append(prev,next);stage.append(navRow)
+};
+const desktopCards=cards;
+cards=function(){
+ if(!isPhone())return desktopCards();
+ if(!deck.length)deck=all;pos=Math.min(pos,deck.length-1);
+ const q=deck[pos];stage.replaceChildren();liteTitle('Tarjetas');
+ const top=nlEl('div','lite-inline');top.append(nlEl('strong','',(pos+1)+' / '+deck.length),liteLink('Mezclar',()=>{deck=mix(deck);pos=0;flip=false;cards()}),liteLink('Todas',()=>{deck=all;pos=0;flip=false;cards()}));stage.append(top);
+ const card=nlBtn('',()=>{flip=!flip;cards()});card.className='studio-flashcard'+(flip?' flipped':'');card.append(nlEl('span','studio-flashlabel',flip?'RESPUESTA':'PREGUNTA'),nlEl('strong','studio-flashtext',flip?q.a:q.q),nlEl('span','studio-fliphint','Toca para girar'));stage.append(card);
+ const navRow=nlEl('div','lite-card-nav');navRow.append(nlBtn('‹',()=>{pos=(pos+deck.length-1)%deck.length;flip=false;cards()}),nlBtn('Girar',()=>{flip=!flip;cards()}),nlBtn('›',()=>{pos=(pos+1)%deck.length;flip=false;cards()}));stage.append(navRow,liteLink('Más tarjetas de NotebookLM ›',()=>liteLibraryJump('Tarjetas')))
+};
+const desktopStart=start;
+start=function(e){
+ if(!isPhone())return desktopStart(e);
+ exam=e;stage.replaceChildren();liteTitle(e?'Examen':'Practicar');
+ const b=nlBtn(e?'Empezar examen · 12 preguntas':'Todas las misiones',()=>launch(-1));b.className='primary lite-full';stage.append(b);
+ if(!e){const list=nlEl('div','lite-resource-list');UNITS.forEach((u,i)=>list.append(liteLink(u.title+' ›',()=>launch(i))));list.append(liteLink('Repasar errores ›',()=>launch(-2)));stage.append(list)}
+ stage.append(liteLink('Cuestionarios de NotebookLM ›',()=>liteLibraryJump('Cuestionario')))
+};
+const desktopTimeline=timeline;timeline=function(){if(!isPhone())return desktopTimeline();stage.replaceChildren();liteTitle('Cronología');const list=nlEl('div','lite-timeline');dates.forEach(d=>{const row=nlEl('details','lite-disclosure');row.append(nlEl('summary','',d[0]+' · '+d[1]),nlEl('p','',d[2]));list.append(row)});stage.append(list,liteLink('Mapas mentales ›',()=>liteLibraryJump('Mapa mental')))};
+const desktopMuseum=museum;museum=function(){if(!isPhone())return desktopMuseum();stage.replaceChildren();liteTitle('Mi museo');stage.insertAdjacentHTML('beforeend',meter());const list=nlEl('div','lite-resource-list');UNITS.forEach((u,i)=>{const row=nlBtn('',()=>{unit=i;go('Yacimientos')});row.className='lite-resource';row.append(nlEl('span','lite-resource-icon',icons[i]),nlEl('strong','',objects[i]),nlEl('small','',count(i)+'/8 ›'));list.append(row)});stage.append(list,liteLink('Repasar errores ›',()=>{exam=false;launch(-2)}),liteLink('Reiniciar progreso',()=>{if(confirm('¿Reiniciar el progreso?')){P={};save();museum()}}))};
+function liteResource(r){
+ if(['Podcast','Vídeo'].includes(r.type))return resourceCard(r);
+ const b=nlBtn('',()=>nlOpen(r));b.className='lite-resource';const img=/\.(png|jpe?g|webp)$/i.test(r.path||'');if(img){const im=nlEl('img','lite-thumb');im.src=r.path;im.alt='';im.loading='lazy';b.append(im)}else b.append(nlEl('span','lite-resource-icon',nlIcons[r.type]||'📜'));b.append(nlEl('strong','',r.title),nlEl('span','lite-chevron','›'));return b
+}
+const desktopLibrary=renderMediaLibrary;
+renderMediaLibrary=async function(){
+ if(!isPhone())return desktopLibrary();stage.replaceChildren();liteTitle('Biblioteca');const target=nlEl('div','lite-library');stage.append(target);
+ try{const m=await nlManifest();if(!target.isConnected)return;
+ const groups=[['Podcast','Podcasts'],['Vídeo','Vídeos'],['Infografía','Infografías'],['Cómic','Cómic'],['Presentación','Presentaciones'],['Mapa mental','Mapas mentales'],['Tarjetas','Tarjetas'],['Cuestionario','Cuestionarios'],['Informe','Guía de estudio']];let preferred=liteSelectedType;liteSelectedType=null;
+ const order=[...groups,...[...new Set(m.resources.map(r=>r.type))].filter(t=>!groups.some(g=>g[0]===t)).map(t=>[t,t])];
+ for(const [type,label] of order){const items=m.resources.filter(r=>r.type===type);if(!items.length)continue;const d=nlEl('details','lite-library-group');const summary=nlEl('summary','');summary.append(nlEl('span','lite-resource-icon',nlIcons[type]||'📜'),nlEl('strong','',label),nlEl('small','',String(items.length)),nlEl('span','lite-chevron','›'));const list=nlEl('div','lite-resource-list');d.append(summary,list);target.append(d);let mounted=false;function fill(){if(!mounted){mounted=true;items.forEach(r=>list.append(liteResource(r)))}}d.addEventListener('toggle',()=>{if(d.open)fill();else d.querySelectorAll('audio,video').forEach(el=>el.pause())});if(preferred===type){fill();d.open=true}}
+ }catch{if(target.isConnected)target.textContent='No se pudo cargar la biblioteca.'}
+};
+/* Compact dialogs keep every secondary action under a single overflow menu. */
+const liteOpenPrevious=nlOpen;
+nlOpen=function(r){
+ liteOpenPrevious(r);if(!nlDialog?.open)return;
+ nlDialog.dataset.resourceType=r.type||'';const top=nlDialog.querySelector('.nl-dialogtop'),title=nlDialog.querySelector(':scope > h2'),actions=nlDialog.querySelector(':scope > .row');if(!top||!title)return;
+ if(isPhone()){
+  const close=top.querySelector('button');if(close){close.textContent='×';close.setAttribute('aria-label','Cerrar visor');close.classList.add('lite-close')}
+  const head=nlEl('strong','lite-modal-title',r.title);const more=nlEl('details','lite-modal-menu');more.append(nlEl('summary','','⋯'));more.firstElementChild.setAttribute('aria-label','Más opciones');const menu=nlEl('div','lite-menu-content');if(actions){while(actions.firstChild)menu.append(actions.firstChild)}more.append(menu);
+  top.replaceChildren(close||nlBtn('×',()=>nlDialog.close()),head,more);title.hidden=true;if(actions)actions.hidden=true;
+ }
 };
 
 go('Inicio');nlLoadLocal();
