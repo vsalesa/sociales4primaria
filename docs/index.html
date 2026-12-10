@@ -256,6 +256,54 @@ html[data-layout="phone"] .mobile-dock button.active{color:#315c42;background:#e
 html[data-layout="phone"] .mobile-dock button>span.dock-text{font-size:11px}
 @media(max-height:500px) and (orientation:landscape){html[data-layout="phone"] #stage{padding-bottom:calc(54px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.mobile-library-moving>.mobile-library-panel{will-change:auto}}
+</style><style id="platform-flat">
+/* Flat platform-aware components; keep the existing archaeology palette. */
+.ui-svg-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;pointer-events:none}
+.dock-symbol .ui-svg-icon{width:24px;height:24px;display:block}
+.mobile-library-icon .ui-svg-icon,.lite-resource-icon .ui-svg-icon,.lite-fact-icon .ui-svg-icon{width:24px;height:24px}
+.nl-icon .ui-svg-icon,.toolicon .ui-svg-icon,.mini .ui-svg-icon{width:1em;height:1em}
+button,.primary,.dig,.choices button,.studio-flashcard,.mobile-dock button{box-shadow:none!important;background-image:none!important}
+button.active,button:active,nav button.active,.infographic-chooser button.active{box-shadow:none!important;border-bottom-width:1px!important}
+button::before,button::after{box-shadow:none!important;background-image:none!important}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+html[data-layout="phone"] button{box-shadow:none!important;font-weight:650}
+html[data-layout="phone"] .mobile-library-category,html[data-layout="phone"] .lite-resource,html[data-layout="phone"] .lite-link{border:0!important;min-height:48px}
+html[data-layout="phone"] .mobile-library-bar{border:0;padding:0 2px 3px}
+html[data-layout="phone"] .mobile-library-title{font-size:23px;font-weight:700}
+html[data-layout="phone"] .mobile-library-category strong,html[data-layout="phone"] .lite-resource strong{font-weight:550}
+html[data-layout="phone"] .mobile-dock button{background:transparent!important;box-shadow:none!important;border:0!important}
+html[data-layout="phone"] .mobile-dock button.active{background:transparent!important;color:#315c42}
+html[data-layout="phone"] .mobile-dock button.active .dock-symbol{font-weight:800}
+html[data-layout="phone"] .mobile-dock button.active .ui-svg-icon{stroke-width:2.4}
+html[data-layout="phone"] .mobile-dock button>span.dock-text{font-weight:600}
+html[data-layout="phone"] .lite-diggrid .dig{border-width:0;border-radius:6px!important}
+html[data-layout="phone"] .lite-fact{border-bottom-color:#ddc69b}
+html[data-layout="phone"] .nl-card,html[data-layout="phone"] article,html[data-layout="phone"] .studio-flashcard{box-shadow:none!important}
+html[data-layout="phone"][data-platform="android"] body{font-family:Roboto,system-ui,sans-serif}
+html[data-layout="phone"][data-platform="android"] button{border-radius:8px!important}
+html[data-layout="phone"][data-platform="android"] button.primary{border-radius:22px!important;border-width:1px}
+html[data-layout="phone"][data-platform="android"] .choices button{border-radius:8px!important;border-width:1px}
+html[data-layout="phone"][data-platform="android"] .mobile-dock button .dock-symbol{width:54px;height:30px;display:grid!important;place-items:center;border-radius:16px}
+html[data-layout="phone"][data-platform="android"] .mobile-dock button.active .dock-symbol{background:#e2ebcc}
+html[data-layout="phone"][data-platform="android"] .mobile-dock button.active .ui-svg-icon{stroke-width:2}
+html[data-layout="phone"][data-platform="android"] .mobile-library-bar .mobile-library-title{font-size:20px;letter-spacing:0;font-weight:650}
+html[data-layout="phone"][data-platform="android"] .mobile-library-back{font-size:29px}
+html[data-layout="phone"][data-platform="android"] .mobile-library-category{border-radius:0!important;padding:6px 8px;min-height:51px}
+html[data-layout="phone"][data-platform="android"] .lite-resource{padding:6px 8px}
+html[data-layout="phone"][data-platform="ios"] body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif}
+html[data-layout="phone"][data-platform="ios"] button{border-radius:10px!important}
+html[data-layout="phone"][data-platform="ios"] button.primary{border-radius:10px!important;border-width:0}
+html[data-layout="phone"][data-platform="ios"] .choices button{border-width:1px;border-radius:10px!important}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-panel>.mobile-library-title{font-size:30px;font-weight:750;margin:5px 8px 10px;letter-spacing:-.7px}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-bar{position:relative;min-height:44px}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-bar .mobile-library-title{font-size:17px;font-weight:650;text-align:center;margin-right:28px}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-bar .mobile-library-count{position:absolute;right:5px}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-category,html[data-layout="phone"][data-platform="ios"] .lite-resource{border-radius:0!important;padding:7px 10px;min-height:48px}
+html[data-layout="phone"][data-platform="ios"] .mobile-library-category+.mobile-library-category,html[data-layout="phone"][data-platform="ios"] .lite-resource+.lite-resource{border-top:1px solid #d5b883!important}
+html[data-layout="phone"][data-platform="ios"] .mobile-dock button .dock-symbol{height:28px;display:grid!important;place-items:center}
+html[data-layout="phone"][data-platform="ios"] .mobile-dock button.active .ui-svg-icon{stroke-width:2.4}
+html[data-layout="phone"] .mobile-library-category:active,html[data-layout="phone"] .lite-resource:active{background:#eed7a4!important}
+html[data-layout="phone"] .mobile-library-category .ui-svg-icon,html[data-layout="phone"] .lite-resource .ui-svg-icon{color:#594b33}
 </style></head><body data-view="Inicio"><div class="notebook"><header><div class="edition-strip"><b>CUADERNOS DE HISTORIA</b><span>EXPEDICIÓN 04 / EDAD ANTIGUA</span></div><div class="hero"><div class="hero-text"><div class="tag">CIENCIAS SOCIALES · 4.º PRIMARIA</div><h1>Misión<br><em>arqueológica.</em></h1><p>Seis yacimientos esconden las pistas de nuestro pasado. Investiga, descubre los objetos y reconstruye la historia.</p><p><strong>6 expediciones · 48 preguntas</strong></p><div class="hero-actions"><button onclick="go('Yacimientos')">Comenzar la expedición</button><button onclick="go('Tarjetas')">Repasar hallazgos</button></div></div><figure><div class="fieldmap"><p class="dig-label">PLANO DE EXCAVACIÓN / SECTOR A</p><div class="diggrid" id="diggrid"></div></div><figcaption class="editorial-caption">01 / Selecciona un sector para comenzar tu investigación.</figcaption></figure></div></header><nav id="nav"></nav><main id="stage"></main><footer>CUADERNO DE CAMPO · SOCIALES 4.º · PÁGINAS 102–107</footer></div><script src="data.js"></script><script>
 const stage=document.getElementById('stage'),nav=document.getElementById('nav'),all=UNITS.flatMap((u,i)=>u.questions.map(q=>({...q,unit:i,summary:u.summary}))),icons=['🏺','⛵','🏛️','🏟️','🛡️','🛤️'],objects=['Urna y castro','Alfabeto y moneda','Templo y polis','Ágora y estadio','Escudo y calzada','Mapa de provincias'],roman=['I','II','III','IV','V','VI'],views=['Inicio','Yacimientos','Cronología','Tarjetas','Practicar','Examen','Museo','NotebookLM'];
 let P={};try{P=JSON.parse(localStorage.getItem('arch4')||'{}')}catch{};let unit=0,deck=all,pos=0,flip=false,quiz=[],idx=0,answers=[],exam=false,locked=false;
@@ -923,7 +971,7 @@ renderMediaLibrary=async function(){
   const finish=()=>{if(from.parentNode===container)from.remove();container.classList.remove('mobile-library-moving');busy=false;animations=[];if(container.isConnected){stage.scrollTop=forward?0:rootScroll;if(focus)focus.focus({preventScroll:true})}};
   if(!from.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return true}
   try{
-   const duration=285,easing='cubic-bezier(.22,.75,.22,1)',sign=forward?1:-1;
+   const apple=document.documentElement.dataset.platform==='ios',duration=apple?330:245,easing=apple?'cubic-bezier(.25,.8,.25,1)':'cubic-bezier(.2,0,0,1)',sign=forward?1:-1;
    const out=from.animate([{transform:'translateX(0)'},{transform:'translateX('+(-sign*100)+'%)'}],{duration,easing,fill:'both'});
    const incoming=to.animate([{transform:'translateX('+(sign*100)+'%)'},{transform:'translateX(0)'}],{duration,easing,fill:'both'});animations=[out,incoming];
    Promise.allSettled(animations.map(x=>x.finished)).then(()=>{animations.forEach(x=>x.cancel());finish()});
